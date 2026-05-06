@@ -5,7 +5,7 @@
 import { SYSTEM_PROMPT } from '../data/chatbotKnowledge';
 
 const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
-const WHATSAPP_LINK = 'https://wa.me/919113085920';
+const WHATSAPP_LINK = 'https://wa.me/919113085962';
 const PRIMARY_PHONE = '+91 91130 85920';
 const MAX_HISTORY = 8;
 const responseCache = new Map();

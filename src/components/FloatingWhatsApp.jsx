@@ -151,9 +151,9 @@ export default function FloatingWhatsApp() {
 
   const wrapperClassName = isMobile
     ? (isOpen 
-        ? 'fixed inset-0 z-[60] flex flex-col items-center justify-center p-4 pt-10 pointer-events-none'
+        ? 'fixed inset-0 z-[60] flex flex-col items-center justify-end p-4 pb-6 pointer-events-none'
         : 'fixed bottom-4 right-4 z-50 flex flex-col items-end pointer-events-none')
-    : 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end pointer-events-none';
+    : 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-8 md:right-8 z-[60] flex flex-col items-end pointer-events-none';
 
 
   // ── Helpers ──
@@ -261,7 +261,7 @@ export default function FloatingWhatsApp() {
       const aiReply = await sendMessage(msg);
       addMessage('ai', aiReply);
     } catch {
-      addMessage('ai', "Oops, something went wrong! 😬 Try again or reach out on WhatsApp: https://wa.me/919113085920");
+      addMessage('ai', "Oops, something went wrong! 😬 Try again or reach out on WhatsApp: https://wa.me/919113085962");
     } finally {
       setIsTyping(false);
     }
@@ -279,7 +279,7 @@ export default function FloatingWhatsApp() {
       : 'Hi Safina Bags, I am interested in your bags!';
 
     window.open(
-      `https://wa.me/919113085920?text=${encodeURIComponent(prefilled)}`,
+      `https://wa.me/919113085962?text=${encodeURIComponent(prefilled)}`,
       '_blank',
       'noopener,noreferrer'
     );
@@ -341,14 +341,15 @@ export default function FloatingWhatsApp() {
           <AnimatePresence>
             {isOpen && (
               <motion.div
-                initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.8, y: 20 }}
-                transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                transition={{ type: "spring", stiffness: 350, damping: 25 }}
                 className="pointer-events-auto w-[calc(100vw-32px)] sm:mb-4 sm:w-[380px] bg-white dark:bg-gray-800 rounded-[28px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body flex flex-col"
                 style={{
-                  height: '100%',
-                  maxHeight: isMobile ? '700px' : '580px',
+                  height: isMobile ? 'calc(100dvh - 120px)' : 'calc(100vh - 140px)',
+                  maxHeight: isMobile ? '650px' : '580px',
+                  transformOrigin: isMobile ? 'bottom center' : 'bottom right'
                 }}
               >
                 {/* ── Header ── */}
@@ -470,7 +471,7 @@ export default function FloatingWhatsApp() {
               initial={{ opacity: 0, scale: 0.8, y: 40 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.8, y: 40 }}
-              transition={{ type: "spring", stiffness: 260, damping: 20 }}
+              transition={{ type: "spring", stiffness: 350, damping: 25 }}
               whileHover={{ scale: 1.05, y: -4 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => (isOpen ? handleClose() : setIsOpen(true))}
