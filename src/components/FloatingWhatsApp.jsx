@@ -345,10 +345,10 @@ export default function FloatingWhatsApp() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
                 transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                className="pointer-events-auto w-[calc(100vw-32px)] sm:mb-4 sm:w-[380px] bg-white dark:bg-gray-800 rounded-[28px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body flex flex-col"
+                className="pointer-events-auto w-[calc(100vw-32px)] sm:mb-4 sm:w-[360px] bg-white dark:bg-gray-800 rounded-[28px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body flex flex-col"
                 style={{
-                  height: isMobile ? 'calc(100dvh - 120px)' : 'calc(100vh - 140px)',
-                  maxHeight: isMobile ? '650px' : '580px',
+                  height: isMobile ? 'calc(100dvh - 120px)' : '500px',
+                  maxHeight: isMobile ? '600px' : 'calc(100vh - 200px)',
                   transformOrigin: isMobile ? 'bottom center' : 'bottom right'
                 }}
               >
