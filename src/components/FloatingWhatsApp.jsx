@@ -146,30 +146,15 @@ export default function FloatingWhatsApp() {
     if (typeof window === 'undefined') return false;
     return window.matchMedia('(max-width: 640px)').matches;
   });
-  const [viewportHeight, setViewportHeight] = useState(() =>
-    (typeof window !== 'undefined' && window.visualViewport)
-      ? window.visualViewport.height
-      : (typeof window !== 'undefined' ? window.innerHeight : 0)
-  );
-  const [viewportOffsetTop, setViewportOffsetTop] = useState(0);
-  const [stableViewportHeight, setStableViewportHeight] = useState(0);
-  const [keyboardInset, setKeyboardInset] = useState(0);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
-  const scrollLockRef = useRef(0);
-  const isKeyboardOpen = keyboardInset > 0;
-  const isMobileOpen = isOpen && isMobile;
-  const effectiveViewportHeight = (isMobileOpen && !isKeyboardOpen && stableViewportHeight)
-    ? stableViewportHeight
-    : viewportHeight;
-  const mobileEdgeInset = isMobile ? (isKeyboardOpen ? 8 : 12) : 0;
-  const dialogHeight = isMobile
-    ? `min(560px, calc(${effectiveViewportHeight}px - ${mobileEdgeInset * 2}px))`
-    : `min(580px, calc(${effectiveViewportHeight}px - 120px))`;
-  const chatBodyMinHeight = isMobile ? '140px' : '250px';
-  const wrapperClassName = isMobileOpen
-    ? 'fixed inset-x-0 z-50 flex flex-col items-center'
-    : 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end';
+
+  const wrapperClassName = isMobile
+    ? (isOpen 
+        ? 'fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center justify-end px-2 pb-2 pointer-events-none'
+        : 'fixed bottom-4 right-4 z-50 flex flex-col items-end pointer-events-none')
+    : 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end pointer-events-none';
+
 
   // ── Helpers ──
   const checkBusinessHours = () => {
@@ -227,76 +212,15 @@ export default function FloatingWhatsApp() {
     if (typeof window === 'undefined' || !isMobile) return undefined;
 
     if (isOpen) {
-      scrollLockRef.current = window.scrollY || 0;
-      document.body.style.position = 'fixed';
-      document.body.style.top = `-${scrollLockRef.current}px`;
-      document.body.style.left = '0';
-      document.body.style.right = '0';
-      document.body.style.width = '100%';
       document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.left = '';
-      document.body.style.right = '';
-      document.body.style.width = '';
       document.body.style.overflow = '';
-      window.scrollTo(0, scrollLockRef.current || 0);
     }
 
     return () => {
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.left = '';
-      document.body.style.right = '';
-      document.body.style.width = '';
       document.body.style.overflow = '';
     };
   }, [isOpen, isMobile]);
-
-  // Track visual viewport so the chat stays above the mobile keyboard
-  useEffect(() => {
-    if (typeof window === 'undefined') return undefined;
-
-    const vv = window.visualViewport;
-    const updateViewport = () => {
-      const layoutHeight = window.innerHeight || 0;
-      const visualHeight = vv ? vv.height : layoutHeight;
-      const offsetTop = vv ? vv.offsetTop : 0;
-      const inset = Math.max(0, layoutHeight - visualHeight - offsetTop);
-
-      setViewportHeight(visualHeight);
-      setViewportOffsetTop(offsetTop);
-      setKeyboardInset(inset);
-    };
-
-    updateViewport();
-
-    window.addEventListener('resize', updateViewport);
-    if (vv) {
-      vv.addEventListener('resize', updateViewport);
-    }
-
-    return () => {
-      window.removeEventListener('resize', updateViewport);
-      if (vv) {
-        vv.removeEventListener('resize', updateViewport);
-      }
-    };
-  }, []);
-
-  // Keep dialog height stable on mobile when keyboard is closed
-  useEffect(() => {
-    if (!isMobile || !isOpen) {
-      setStableViewportHeight(0);
-      return;
-    }
-
-    if (!isKeyboardOpen) {
-      const current = window.visualViewport?.height || window.innerHeight || 0;
-      setStableViewportHeight(current);
-    }
-  }, [isOpen, isMobile, isKeyboardOpen]);
 
 
 
@@ -406,27 +330,15 @@ export default function FloatingWhatsApp() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={handleClose}
-            className="fixed inset-0 z-40 bg-black/20"
+            className="fixed inset-0 z-40 bg-black/40 pointer-events-auto touch-none"
+            style={{ overscrollBehavior: 'none' }}
           />
         )}
       </AnimatePresence>
 
       <AnimatePresence>
         {isVisible && (
-          <div
-            className={wrapperClassName}
-            style={
-              isMobileOpen
-                ? {
-                    top: viewportOffsetTop,
-                    height: effectiveViewportHeight,
-                    justifyContent: isKeyboardOpen ? 'flex-end' : 'center',
-                    padding: `${mobileEdgeInset}px 0`,
-                    transition: 'height 0.2s ease, padding 0.2s ease'
-                  }
-                : undefined
-            }
-          >
+          <div className={wrapperClassName}>
 
           {/* ── Chat Window ── */}
           <AnimatePresence>
@@ -436,11 +348,10 @@ export default function FloatingWhatsApp() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.8, y: 20 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                className="mb-0 sm:mb-4 w-[calc(100vw-48px)] sm:w-[380px] bg-white dark:bg-gray-800 rounded-[28px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body origin-bottom-right flex flex-col"
+                className="pointer-events-auto mb-0 sm:mb-4 w-[calc(100vw-16px)] sm:w-[380px] bg-white dark:bg-gray-800 rounded-[24px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body flex flex-col"
                 style={{
-                  height: dialogHeight,
-                  maxHeight: dialogHeight,
-                  transition: 'height 0.2s ease, max-height 0.2s ease'
+                  height: isMobile ? '85dvh' : '580px',
+                  maxHeight: isMobile ? '85dvh' : '580px',
                 }}
               >
                 {/* ── Header ── */}
@@ -489,8 +400,7 @@ export default function FloatingWhatsApp() {
                   className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-3 bg-[#e5ddd5] dark:bg-[#0a0f0c]"
                   style={{
                     backgroundImage: 'url("https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png")',
-                    backgroundSize: 'contain',
-                    minHeight: chatBodyMinHeight
+                    backgroundSize: 'contain'
                   }}
                 >
                   {messages.map((msg, idx) => (
@@ -566,7 +476,7 @@ export default function FloatingWhatsApp() {
               whileHover={{ scale: 1.05, y: -4 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => (isOpen ? handleClose() : setIsOpen(true))}
-              className={`flex items-center justify-center gap-3 p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-[#ffffff]/10 hover:shadow-[0_8px_40px_rgb(0,0,0,0.2)] transition-colors duration-300 ${
+              className={`pointer-events-auto flex items-center justify-center gap-3 p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-[#ffffff]/10 hover:shadow-[0_8px_40px_rgb(0,0,0,0.2)] transition-colors duration-300 ${
                 isOpen ? 'bg-red-500 text-white' : 'bg-[#25D366] text-white'
               }`}
               aria-label="Toggle Chat"
