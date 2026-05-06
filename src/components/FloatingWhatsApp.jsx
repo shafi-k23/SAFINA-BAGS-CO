@@ -142,6 +142,12 @@ export default function FloatingWhatsApp() {
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [showQuickReplies, setShowQuickReplies] = useState(() => loadSavedMessages().length === 0);
+  const [viewportHeight, setViewportHeight] = useState(() =>
+    (typeof window !== 'undefined' && window.visualViewport)
+      ? window.visualViewport.height
+      : (typeof window !== 'undefined' ? window.innerHeight : 0)
+  );
+  const [keyboardInset, setKeyboardInset] = useState(0);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -173,6 +179,38 @@ export default function FloatingWhatsApp() {
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, [isOpen]);
+
+  // Track visual viewport so the chat stays above the mobile keyboard
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+
+    const vv = window.visualViewport;
+    const updateViewport = () => {
+      const layoutHeight = window.innerHeight || 0;
+      const visualHeight = vv ? vv.height : layoutHeight;
+      const offsetTop = vv ? vv.offsetTop : 0;
+      const inset = Math.max(0, layoutHeight - visualHeight - offsetTop);
+
+      setViewportHeight(visualHeight);
+      setKeyboardInset(inset);
+    };
+
+    updateViewport();
+
+    window.addEventListener('resize', updateViewport);
+    if (vv) {
+      vv.addEventListener('resize', updateViewport);
+      vv.addEventListener('scroll', updateViewport);
+    }
+
+    return () => {
+      window.removeEventListener('resize', updateViewport);
+      if (vv) {
+        vv.removeEventListener('resize', updateViewport);
+        vv.removeEventListener('scroll', updateViewport);
+      }
+    };
+  }, []);
 
 
 
@@ -286,7 +324,13 @@ export default function FloatingWhatsApp() {
 
       <AnimatePresence>
         {isVisible && (
-          <div className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end">
+          <div
+            className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end"
+            style={{
+              transform: isOpen && keyboardInset ? `translateY(-${keyboardInset}px)` : undefined,
+              transition: 'transform 0.2s ease'
+            }}
+          >
 
           {/* ── Chat Window ── */}
           <AnimatePresence>
@@ -297,7 +341,9 @@ export default function FloatingWhatsApp() {
                 exit={{ opacity: 0, scale: 0.8, y: 20 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
                 className="mb-4 w-[calc(100vw-48px)] sm:w-[380px] bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body origin-bottom-right flex flex-col"
-                style={{ maxHeight: 'min(580px, calc(100vh - 120px))' }}
+                style={{
+                  maxHeight: `min(580px, calc(${viewportHeight}px - 120px))`
+                }}
               >
                 {/* ── Header ── */}
                 <div className="bg-[#0b9a6d] text-white p-4 flex items-center justify-between shrink-0">
