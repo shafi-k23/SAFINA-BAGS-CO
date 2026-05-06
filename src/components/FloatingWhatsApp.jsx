@@ -151,7 +151,7 @@ export default function FloatingWhatsApp() {
 
   const wrapperClassName = isMobile
     ? (isOpen 
-        ? 'fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center justify-end px-2 pb-2 pointer-events-none'
+        ? 'fixed inset-0 z-[60] flex flex-col items-center justify-end px-2 pb-2 pt-16 pointer-events-none'
         : 'fixed bottom-4 right-4 z-50 flex flex-col items-end pointer-events-none')
     : 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end pointer-events-none';
 
@@ -350,8 +350,8 @@ export default function FloatingWhatsApp() {
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
                 className="pointer-events-auto mb-0 sm:mb-4 w-[calc(100vw-16px)] sm:w-[380px] bg-white dark:bg-gray-800 rounded-[24px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body flex flex-col"
                 style={{
-                  height: isMobile ? '85dvh' : '580px',
-                  maxHeight: isMobile ? '85dvh' : '580px',
+                  height: isMobile ? '100%' : '580px',
+                  maxHeight: isMobile ? '100%' : '580px',
                 }}
               >
                 {/* ── Header ── */}
