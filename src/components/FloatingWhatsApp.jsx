@@ -155,6 +155,10 @@ export default function FloatingWhatsApp() {
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
   const scrollLockRef = useRef(0);
+  const chromeOffset = isMobile ? 96 : 120;
+  const keyboardGap = isOpen && keyboardInset ? (isMobile ? 6 : 12) : 0;
+  const floatingBottom = isOpen && keyboardInset ? `${keyboardInset + keyboardGap}px` : undefined;
+  const dialogHeight = `min(580px, calc(${viewportHeight}px - ${chromeOffset}px))`;
 
   // ── Helpers ──
   const checkBusinessHours = () => {
@@ -384,10 +388,10 @@ export default function FloatingWhatsApp() {
       <AnimatePresence>
         {isVisible && (
           <div
-            className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end"
             style={{
-              transform: isOpen && keyboardInset ? `translateY(-${keyboardInset + 12}px)` : undefined,
-              transition: 'transform 0.2s ease'
+              bottom: floatingBottom,
+              transition: 'bottom 0.2s ease'
             }}
           >
 
@@ -399,9 +403,11 @@ export default function FloatingWhatsApp() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.8, y: 20 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                className="mb-4 w-[calc(100vw-48px)] sm:w-[380px] bg-white dark:bg-gray-800 rounded-[28px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body origin-bottom-right flex flex-col"
+                className="mb-0 sm:mb-4 w-[calc(100vw-48px)] sm:w-[380px] bg-white dark:bg-gray-800 rounded-[28px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body origin-bottom-right flex flex-col"
                 style={{
-                  maxHeight: `min(580px, calc(${viewportHeight}px - 120px))`
+                  height: dialogHeight,
+                  maxHeight: dialogHeight,
+                  transition: 'height 0.2s ease, max-height 0.2s ease'
                 }}
               >
                 {/* ── Header ── */}
@@ -447,7 +453,7 @@ export default function FloatingWhatsApp() {
 
                 {/* ── Chat Body ── */}
                 <div
-                  className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3 bg-[#e5ddd5] dark:bg-[#0a0f0c]"
+                  className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-3 bg-[#e5ddd5] dark:bg-[#0a0f0c]"
                   style={{
                     backgroundImage: 'url("https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png")',
                     backgroundSize: 'contain',
