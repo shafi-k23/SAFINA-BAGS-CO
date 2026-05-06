@@ -155,10 +155,14 @@ export default function FloatingWhatsApp() {
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
   const scrollLockRef = useRef(0);
-  const chromeOffset = isMobile ? 96 : 120;
-  const keyboardGap = isOpen && keyboardInset ? (isMobile ? 6 : 12) : 0;
-  const floatingBottom = isOpen && keyboardInset ? `${keyboardInset + keyboardGap}px` : undefined;
+  const isKeyboardOpen = keyboardInset > 0;
+  const isMobileOpen = isOpen && isMobile;
+  const chromeOffset = isMobile ? 108 : 120;
   const dialogHeight = `min(580px, calc(${viewportHeight}px - ${chromeOffset}px))`;
+  const chatBodyMinHeight = isMobile ? '160px' : '250px';
+  const wrapperClassName = isMobileOpen
+    ? 'fixed inset-x-0 z-50 flex flex-col items-center'
+    : 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end';
 
   // ── Helpers ──
   const checkBusinessHours = () => {
@@ -306,6 +310,9 @@ export default function FloatingWhatsApp() {
     if (!msg || isTyping) return;
 
     setInputValue('');
+    if (isMobile) {
+      setTimeout(() => inputRef.current?.focus(), 50);
+    }
     setShowQuickReplies(false);
     addMessage('user', msg);
     setIsTyping(true);
@@ -318,7 +325,7 @@ export default function FloatingWhatsApp() {
     } finally {
       setIsTyping(false);
     }
-  }, [inputValue, isTyping, addMessage]);
+  }, [inputValue, isTyping, addMessage, isMobile]);
 
   // ── WhatsApp handoff with conversation context ──
   const handleWhatsAppHandoff = () => {
@@ -388,11 +395,17 @@ export default function FloatingWhatsApp() {
       <AnimatePresence>
         {isVisible && (
           <div
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end"
-            style={{
-              bottom: floatingBottom,
-              transition: 'bottom 0.2s ease'
-            }}
+            className={wrapperClassName}
+            style={
+              isMobileOpen
+                ? {
+                    top: 0,
+                    bottom: isKeyboardOpen ? `${keyboardInset}px` : 0,
+                    justifyContent: isKeyboardOpen ? 'flex-end' : 'center',
+                    transition: 'bottom 0.2s ease'
+                  }
+                : undefined
+            }
           >
 
           {/* ── Chat Window ── */}
@@ -457,7 +470,7 @@ export default function FloatingWhatsApp() {
                   style={{
                     backgroundImage: 'url("https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png")',
                     backgroundSize: 'contain',
-                    minHeight: '250px'
+                    minHeight: chatBodyMinHeight
                   }}
                 >
                   {messages.map((msg, idx) => (
@@ -507,7 +520,7 @@ export default function FloatingWhatsApp() {
                     onChange={(e) => setInputValue(e.target.value)}
                     placeholder="Type a message..."
                     className="flex-1 px-4 py-2.5 text-base bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full focus:ring-2 focus:ring-[#0b9a6d] focus:border-transparent dark:text-white shadow-md outline-none"
-                    disabled={isTyping}
+                    disabled={isTyping && !isMobile}
                   />
                   <button
                     type="submit"
