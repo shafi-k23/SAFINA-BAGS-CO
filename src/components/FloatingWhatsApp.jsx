@@ -151,15 +151,22 @@ export default function FloatingWhatsApp() {
       ? window.visualViewport.height
       : (typeof window !== 'undefined' ? window.innerHeight : 0)
   );
+  const [viewportOffsetTop, setViewportOffsetTop] = useState(0);
+  const [stableViewportHeight, setStableViewportHeight] = useState(0);
   const [keyboardInset, setKeyboardInset] = useState(0);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
   const scrollLockRef = useRef(0);
   const isKeyboardOpen = keyboardInset > 0;
   const isMobileOpen = isOpen && isMobile;
-  const chromeOffset = isMobile ? 108 : 120;
-  const dialogHeight = `min(580px, calc(${viewportHeight}px - ${chromeOffset}px))`;
-  const chatBodyMinHeight = isMobile ? '160px' : '250px';
+  const effectiveViewportHeight = (isMobileOpen && !isKeyboardOpen && stableViewportHeight)
+    ? stableViewportHeight
+    : viewportHeight;
+  const mobileEdgeInset = isMobile ? (isKeyboardOpen ? 8 : 12) : 0;
+  const dialogHeight = isMobile
+    ? `min(560px, calc(${effectiveViewportHeight}px - ${mobileEdgeInset * 2}px))`
+    : `min(580px, calc(${effectiveViewportHeight}px - 120px))`;
+  const chatBodyMinHeight = isMobile ? '140px' : '250px';
   const wrapperClassName = isMobileOpen
     ? 'fixed inset-x-0 z-50 flex flex-col items-center'
     : 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end';
@@ -259,6 +266,7 @@ export default function FloatingWhatsApp() {
       const inset = Math.max(0, layoutHeight - visualHeight - offsetTop);
 
       setViewportHeight(visualHeight);
+      setViewportOffsetTop(offsetTop);
       setKeyboardInset(inset);
     };
 
@@ -267,17 +275,28 @@ export default function FloatingWhatsApp() {
     window.addEventListener('resize', updateViewport);
     if (vv) {
       vv.addEventListener('resize', updateViewport);
-      vv.addEventListener('scroll', updateViewport);
     }
 
     return () => {
       window.removeEventListener('resize', updateViewport);
       if (vv) {
         vv.removeEventListener('resize', updateViewport);
-        vv.removeEventListener('scroll', updateViewport);
       }
     };
   }, []);
+
+  // Keep dialog height stable on mobile when keyboard is closed
+  useEffect(() => {
+    if (!isMobile || !isOpen) {
+      setStableViewportHeight(0);
+      return;
+    }
+
+    if (!isKeyboardOpen) {
+      const current = window.visualViewport?.height || window.innerHeight || 0;
+      setStableViewportHeight(current);
+    }
+  }, [isOpen, isMobile, isKeyboardOpen]);
 
 
 
@@ -399,10 +418,11 @@ export default function FloatingWhatsApp() {
             style={
               isMobileOpen
                 ? {
-                    top: 0,
-                    bottom: isKeyboardOpen ? `${keyboardInset}px` : 0,
+                    top: viewportOffsetTop,
+                    height: effectiveViewportHeight,
                     justifyContent: isKeyboardOpen ? 'flex-end' : 'center',
-                    transition: 'bottom 0.2s ease'
+                    padding: `${mobileEdgeInset}px 0`,
+                    transition: 'height 0.2s ease, padding 0.2s ease'
                   }
                 : undefined
             }
