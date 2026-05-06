@@ -253,9 +253,6 @@ export default function FloatingWhatsApp() {
     if (!msg || isTyping) return;
 
     setInputValue('');
-    if (isMobile) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-    }
     setShowQuickReplies(false);
     addMessage('user', msg);
     setIsTyping(true);
@@ -350,8 +347,8 @@ export default function FloatingWhatsApp() {
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
                 className="pointer-events-auto mb-0 sm:mb-4 w-[calc(100vw-16px)] sm:w-[380px] bg-white dark:bg-gray-800 rounded-[24px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body flex flex-col"
                 style={{
-                  height: isMobile ? '100%' : '580px',
-                  maxHeight: isMobile ? '100%' : '580px',
+                  height: isMobile ? '450px' : '580px',
+                  maxHeight: isMobile ? 'calc(100% - 16px)' : '580px',
                 }}
               >
                 {/* ── Header ── */}
@@ -454,6 +451,7 @@ export default function FloatingWhatsApp() {
                   />
                   <button
                     type="submit"
+                    onPointerDown={(e) => isMobile && e.preventDefault()}
                     className="bg-[#25D366] text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#1EBE5D] transition-colors shrink-0 shadow-md"
                     disabled={!inputValue.trim() || isTyping}
                     aria-label="Send Message"
