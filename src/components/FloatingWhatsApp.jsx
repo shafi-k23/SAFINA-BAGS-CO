@@ -151,7 +151,7 @@ export default function FloatingWhatsApp() {
 
   const wrapperClassName = isMobile
     ? (isOpen 
-        ? 'fixed inset-0 z-[60] flex flex-col items-center justify-end p-4 pb-6 pointer-events-none'
+        ? 'fixed inset-0 z-[9999] flex flex-col items-center justify-end p-4 pb-4 pointer-events-none'
         : 'fixed bottom-4 right-4 z-50 flex flex-col items-end pointer-events-none')
     : 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-8 md:right-8 z-[60] flex flex-col items-end pointer-events-none';
 
@@ -327,7 +327,7 @@ export default function FloatingWhatsApp() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={handleClose}
-            className="fixed inset-0 z-40 bg-black/40 pointer-events-auto touch-none"
+            className={`fixed inset-0 pointer-events-auto touch-none ${isMobile ? 'z-[9998] bg-black/50 backdrop-blur-sm' : 'z-40 bg-black/40'}`}
             style={{ overscrollBehavior: 'none' }}
           />
         )}
@@ -347,8 +347,8 @@ export default function FloatingWhatsApp() {
                 transition={{ type: "spring", stiffness: 350, damping: 25 }}
                 className="pointer-events-auto w-[calc(100vw-32px)] sm:mb-4 sm:w-[360px] bg-white dark:bg-gray-800 rounded-[28px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body flex flex-col"
                 style={{
-                  height: isMobile ? 'calc(100dvh - 120px)' : '500px',
-                  maxHeight: isMobile ? '600px' : 'calc(100vh - 200px)',
+                  height: isMobile ? 'calc(100dvh - 90px)' : '500px',
+                  maxHeight: isMobile ? 'none' : 'calc(100vh - 200px)',
                   transformOrigin: isMobile ? 'bottom center' : 'bottom right'
                 }}
               >
