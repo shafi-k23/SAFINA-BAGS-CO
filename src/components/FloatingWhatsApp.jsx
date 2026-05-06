@@ -142,6 +142,10 @@ export default function FloatingWhatsApp() {
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [showQuickReplies, setShowQuickReplies] = useState(() => loadSavedMessages().length === 0);
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia('(max-width: 640px)').matches;
+  });
   const [viewportHeight, setViewportHeight] = useState(() =>
     (typeof window !== 'undefined' && window.visualViewport)
       ? window.visualViewport.height
@@ -150,6 +154,7 @@ export default function FloatingWhatsApp() {
   const [keyboardInset, setKeyboardInset] = useState(0);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
+  const scrollLockRef = useRef(0);
 
   // ── Helpers ──
   const checkBusinessHours = () => {
@@ -179,6 +184,60 @@ export default function FloatingWhatsApp() {
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, [isOpen]);
+
+  // Track mobile breakpoint for mobile-only behavior
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+
+    const mq = window.matchMedia('(max-width: 640px)');
+    const handleChange = (event) => setIsMobile(event.matches);
+
+    if (mq.addEventListener) {
+      mq.addEventListener('change', handleChange);
+    } else {
+      mq.addListener(handleChange);
+    }
+
+    return () => {
+      if (mq.removeEventListener) {
+        mq.removeEventListener('change', handleChange);
+      } else {
+        mq.removeListener(handleChange);
+      }
+    };
+  }, []);
+
+  // Lock background scroll on mobile when chat is open
+  useEffect(() => {
+    if (typeof window === 'undefined' || !isMobile) return undefined;
+
+    if (isOpen) {
+      scrollLockRef.current = window.scrollY || 0;
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollLockRef.current}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      document.body.style.overflow = '';
+      window.scrollTo(0, scrollLockRef.current || 0);
+    }
+
+    return () => {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      document.body.style.overflow = '';
+    };
+  }, [isOpen, isMobile]);
 
   // Track visual viewport so the chat stays above the mobile keyboard
   useEffect(() => {
@@ -327,7 +386,7 @@ export default function FloatingWhatsApp() {
           <div
             className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end"
             style={{
-              transform: isOpen && keyboardInset ? `translateY(-${keyboardInset}px)` : undefined,
+              transform: isOpen && keyboardInset ? `translateY(-${keyboardInset + 12}px)` : undefined,
               transition: 'transform 0.2s ease'
             }}
           >
@@ -340,7 +399,7 @@ export default function FloatingWhatsApp() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.8, y: 20 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                className="mb-4 w-[calc(100vw-48px)] sm:w-[380px] bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body origin-bottom-right flex flex-col"
+                className="mb-4 w-[calc(100vw-48px)] sm:w-[380px] bg-white dark:bg-gray-800 rounded-[28px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body origin-bottom-right flex flex-col"
                 style={{
                   maxHeight: `min(580px, calc(${viewportHeight}px - 120px))`
                 }}
@@ -373,8 +432,15 @@ export default function FloatingWhatsApp() {
                     <button onClick={handleNewChat} className="text-white hover:text-gray-200 p-1 transition-colors" title="New conversation">
                       <span className="material-symbols-outlined text-[18px]">restart_alt</span>
                     </button>
-                    <button onClick={handleClose} className="text-white hover:text-gray-200 p-1 transition-colors" title="Close chat">
+                    <button onClick={handleClose} className="hidden sm:inline-flex text-white hover:text-gray-200 p-1 transition-colors" title="Close chat">
                       <span className="material-symbols-outlined text-[20px]">close</span>
+                    </button>
+                    <button
+                      onClick={handleClose}
+                      className="sm:hidden text-[11px] font-semibold px-2 py-1 rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                      title="Close chat"
+                    >
+                      Done
                     </button>
                   </div>
                 </div>
@@ -452,28 +518,30 @@ export default function FloatingWhatsApp() {
           </AnimatePresence>
 
           {/* ── Toggle Button ── */}
-          <motion.button
-            initial={{ opacity: 0, scale: 0.8, y: 40 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 40 }}
-            transition={{ type: "spring", stiffness: 260, damping: 20 }}
-            whileHover={{ scale: 1.05, y: -4 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => (isOpen ? handleClose() : setIsOpen(true))}
-            className={`flex items-center justify-center gap-3 p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-[#ffffff]/10 hover:shadow-[0_8px_40px_rgb(0,0,0,0.2)] transition-colors duration-300 ${
-              isOpen ? 'bg-red-500 text-white' : 'bg-[#25D366] text-white'
-            }`}
-            aria-label="Toggle Chat"
-          >
-            <span className="material-symbols-outlined text-[24px]">
-              {isOpen ? 'close' : 'chat'}
-            </span>
-            {!isOpen && (
-              <span className="hidden sm:block text-[13px] font-bold tracking-widest uppercase font-body mt-0.5">
-                Chat Now
+          {(!isOpen || !isMobile) && (
+            <motion.button
+              initial={{ opacity: 0, scale: 0.8, y: 40 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.8, y: 40 }}
+              transition={{ type: "spring", stiffness: 260, damping: 20 }}
+              whileHover={{ scale: 1.05, y: -4 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => (isOpen ? handleClose() : setIsOpen(true))}
+              className={`flex items-center justify-center gap-3 p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-[#ffffff]/10 hover:shadow-[0_8px_40px_rgb(0,0,0,0.2)] transition-colors duration-300 ${
+                isOpen ? 'bg-red-500 text-white' : 'bg-[#25D366] text-white'
+              }`}
+              aria-label="Toggle Chat"
+            >
+              <span className="material-symbols-outlined text-[24px]">
+                {isOpen ? 'close' : 'chat'}
               </span>
-            )}
-          </motion.button>
+              {!isOpen && (
+                <span className="hidden sm:block text-[13px] font-bold tracking-widest uppercase font-body mt-0.5">
+                  Chat Now
+                </span>
+              )}
+            </motion.button>
+          )}
         </div>
       )}
     </AnimatePresence>
