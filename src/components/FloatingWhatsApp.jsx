@@ -151,7 +151,7 @@ export default function FloatingWhatsApp() {
 
   const wrapperClassName = isMobile
     ? (isOpen 
-        ? 'fixed inset-0 z-[60] flex flex-col items-center justify-end px-2 pb-2 pt-16 pointer-events-none'
+        ? 'fixed inset-0 z-[60] flex flex-col items-center justify-center p-4 pt-10 pointer-events-none'
         : 'fixed bottom-4 right-4 z-50 flex flex-col items-end pointer-events-none')
     : 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-8 md:right-8 z-50 flex flex-col items-end pointer-events-none';
 
@@ -345,10 +345,10 @@ export default function FloatingWhatsApp() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.8, y: 20 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                className="pointer-events-auto mb-0 sm:mb-4 w-[calc(100vw-16px)] sm:w-[380px] bg-white dark:bg-gray-800 rounded-[24px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body flex flex-col"
+                className="pointer-events-auto w-[calc(100vw-32px)] sm:mb-4 sm:w-[380px] bg-white dark:bg-gray-800 rounded-[28px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body flex flex-col"
                 style={{
-                  height: isMobile ? '450px' : '580px',
-                  maxHeight: isMobile ? 'calc(100% - 16px)' : '580px',
+                  height: '100%',
+                  maxHeight: isMobile ? '700px' : '580px',
                 }}
               >
                 {/* ── Header ── */}
@@ -452,7 +452,7 @@ export default function FloatingWhatsApp() {
                   <button
                     type="submit"
                     onPointerDown={(e) => isMobile && e.preventDefault()}
-                    className="bg-[#25D366] text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#1EBE5D] transition-colors shrink-0 shadow-md"
+                    className="bg-[#25D366] text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#1EBE5D] active:scale-90 transition-all duration-200 shrink-0 shadow-md"
                     disabled={!inputValue.trim() || isTyping}
                     aria-label="Send Message"
                     style={{ opacity: inputValue.trim() && !isTyping ? 1 : 0.5 }}
