@@ -8,7 +8,7 @@ function cn(...inputs) {
 }
 
 const buildSrcSet = (base, widths) => widths.map((width) => `${base}-${width}.webp ${width}w`).join(", ");
-const carouselSizes = "(min-width: 1280px) 28vw, (min-width: 1024px) 30vw, (min-width: 640px) 50vw, 80vw";
+const carouselSizes = "(min-width: 1280px) 28vw, (min-width: 1024px) 30vw, (min-width: 640px) 50vw, 70vw";
 
 const products = [
   {

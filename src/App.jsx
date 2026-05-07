@@ -15,13 +15,11 @@ const ContactFAQ = lazy(() => import('./components/ContactFAQ'));
 const Footer = lazy(() => import('./components/Footer'));
 const FloatingWhatsApp = lazy(() => import('./components/FloatingWhatsApp'));
 
-// ── Prefetch all lazy chunks eagerly after initial paint ──
-// This prevents jittery scroll: chunks download in background
-// immediately, so they're ready before the user scrolls down.
+// Prefetch function removed to defer loading below-the-fold components
 function usePrefetchChunks() {
   useEffect(() => {
-    // Wait for the hero to paint, then prefetch everything
-    requestAnimationFrame(() => {
+    // Only prefetch on interaction or idle to save initial bandwidth
+    const prefetch = () => {
       import('./components/MarqueeStats');
       import('./Carousel');
       import('./components/CatalogueHighlight');
@@ -31,12 +29,41 @@ function usePrefetchChunks() {
       import('./components/ContactFAQ');
       import('./components/Footer');
       import('./components/FloatingWhatsApp');
-    });
+    };
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(prefetch);
+    } else {
+      setTimeout(prefetch, 2000);
+    }
   }, []);
 }
 
 function App() {
   usePrefetchChunks();
+  const [showBelowFold, setShowBelowFold] = React.useState(false);
+
+  useEffect(() => {
+    const handleInteraction = () => setShowBelowFold(true);
+    window.addEventListener('scroll', handleInteraction, { once: true, passive: true });
+    window.addEventListener('mousemove', handleInteraction, { once: true, passive: true });
+    window.addEventListener('touchstart', handleInteraction, { once: true, passive: true });
+    
+    let timeoutId;
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => {
+        timeoutId = setTimeout(() => setShowBelowFold(true), 1500);
+      });
+    } else {
+      timeoutId = setTimeout(() => setShowBelowFold(true), 2500);
+    }
+    
+    return () => {
+      window.removeEventListener('scroll', handleInteraction);
+      window.removeEventListener('mousemove', handleInteraction);
+      window.removeEventListener('touchstart', handleInteraction);
+      clearTimeout(timeoutId);
+    };
+  }, []);
 
   return (
     <div className="bg-surface dark:bg-[#0a0f0c] text-on-surface dark:text-[#f0f5ee] font-body selection:bg-primary-container selection:text-on-primary-container transition-colors duration-300 min-h-screen">
@@ -44,6 +71,7 @@ function App() {
       
       <main className="overflow-x-hidden">
         <Hero />
+        {showBelowFold && (
         <Suspense fallback={null}>
           <MarqueeStats />
         
@@ -58,12 +86,15 @@ function App() {
           <ExtraSections />
           <ContactFAQ />
         </Suspense>
+        )}
       </main>
 
+      {showBelowFold && (
       <Suspense fallback={null}>
         <Footer />
         <FloatingWhatsApp />
       </Suspense>
+      )}
     </div>
   );
 }
