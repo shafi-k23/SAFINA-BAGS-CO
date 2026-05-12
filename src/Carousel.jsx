@@ -86,7 +86,7 @@ const ProductCard = ({ product }) => {
               draggable="false"
               loading="lazy"
               decoding="async"
-              fetchpriority="low"
+              fetchPriority="low"
               className="object-cover object-center w-full h-full pointer-events-none mix-blend-darken dark:mix-blend-normal"
             />
             : (
@@ -255,8 +255,8 @@ export default function Carousel() {
   return (
     <section className="relative w-full overflow-hidden bg-surface dark:bg-[#0a0f0c] select-none pt-8 md:pt-24 pb-4 transition-colors duration-300">
 
-      <div className="max-w-[1600px] mx-auto px-6 md:px-12 mb-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6 reveal-up">
-        <div className="max-w-2xl reveal-up">
+      <div className="max-w-[1600px] mx-auto px-6 md:px-12 mb-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+        <div className="max-w-2xl">
           <span className="block text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase font-body text-on-surface-variant dark:text-[#8a9589] mb-4">Our Catalog</span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-headline text-[#1a2a22] dark:text-white leading-tight">Our Product Lines</h2>
           <p className="mt-6 text-base md:text-lg font-body text-[#454e47] dark:text-[#8a9589] leading-relaxed">
@@ -295,7 +295,7 @@ export default function Carousel() {
                 <div
                   key={product.id}
                   className={cn(
-                    "carousel-slide min-w-0 px-[6px] md:px-[10px] [backface-visibility:hidden]",
+                    "carousel-slide min-w-0 px-[6px] md:px-[10px] [backface-visibility:hidden] transform-gpu",
                     // Mobile: 82% leaves ~9% peek on each side
                     "flex-[0_0_82%]",
                     // Tablet
@@ -305,7 +305,7 @@ export default function Carousel() {
                     "xl:flex-[0_0_28%]"
                   )}
                 >
-                  <div className="carousel-slide-inner">
+                  <div className="carousel-slide-inner transform-gpu">
                     <ProductCard product={product} />
                   </div>
                 </div>

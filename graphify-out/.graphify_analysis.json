@@ -1,0 +1,235 @@
+{
+  "communities": {
+    "0": [
+      "components_cataloguehighlight_cataloguehighlight",
+      "components_contactfaq_contactfaq",
+      "components_hero_hero",
+      "components_manufacturing_manufacturing",
+      "components_marqueestats_marqueestats",
+      "components_navbar_prefetchroute",
+      "components_whychoose_whychoose",
+      "hooks_useseo_useseo",
+      "pages_collectionandcraft_collectionandcraft",
+      "pages_contact_contact",
+      "pages_home_home",
+      "src_components_cataloguehighlight_jsx",
+      "src_components_contactfaq_jsx",
+      "src_components_hero_jsx",
+      "src_components_manufacturing_jsx",
+      "src_components_marqueestats_jsx",
+      "src_components_whychoose_jsx",
+      "src_hooks_useseo_js",
+      "src_pages_collectionandcraft_jsx",
+      "src_pages_contact_jsx",
+      "src_pages_home_jsx"
+    ],
+    "1": [
+      "components_navbar_navbar",
+      "components_pagetransition_pagetransition",
+      "src_components_navbar_jsx",
+      "src_components_pagetransition_jsx",
+      "src_utils_motion_js",
+      "utils_motion_easeout",
+      "utils_motion_fadeupvariants",
+      "utils_motion_gentlespring",
+      "utils_motion_imagehover",
+      "utils_motion_mobilemenudrawer",
+      "utils_motion_mobilemenuitem",
+      "utils_motion_mobilemenuoverlay",
+      "utils_motion_mobilemenustagger",
+      "utils_motion_pagevariants",
+      "utils_motion_pagevariantsreduced",
+      "utils_motion_scalereveal",
+      "utils_motion_slidefromleft",
+      "utils_motion_smoothspring",
+      "utils_motion_viewportoncedeep"
+    ],
+    "2": [
+      "components_floatingwhatsapp_chatbubble",
+      "components_floatingwhatsapp_floatingwhatsapp",
+      "components_floatingwhatsapp_loadsavedmessages",
+      "components_floatingwhatsapp_parsemessagecontent",
+      "components_floatingwhatsapp_quick_replies",
+      "components_floatingwhatsapp_typingdots",
+      "services_geminiservice_conversationhistory",
+      "services_geminiservice_getapiurl",
+      "services_geminiservice_getlocalresponse",
+      "services_geminiservice_models",
+      "services_geminiservice_normalizetext",
+      "services_geminiservice_resetconversation",
+      "services_geminiservice_responsecache",
+      "services_geminiservice_sendmessage",
+      "services_geminiservice_trimhistory",
+      "src_components_floatingwhatsapp_jsx",
+      "src_data_chatbotknowledge_js",
+      "src_services_geminiservice_js"
+    ],
+    "3": [
+      "components_fullreviewsystem_fullreviewsystem",
+      "components_recentordersgallery_recentorders",
+      "components_recentordersgallery_recentordersgallery",
+      "components_reviewspreview_reviewspreview",
+      "data_reviewsdata_getreviews",
+      "data_reviewsdata_initialreviews",
+      "data_reviewsdata_savereview",
+      "src_components_fullreviewsystem_jsx",
+      "src_components_recentordersgallery_jsx",
+      "src_components_reviewspreview_jsx",
+      "src_data_reviewsdata_js",
+      "utils_motion_cardhover",
+      "utils_motion_getreducedfallback",
+      "utils_motion_staggerchild",
+      "utils_motion_staggercontainer",
+      "utils_motion_starpop",
+      "utils_motion_usea11yvariants",
+      "utils_motion_viewportonce"
+    ],
+    "4": [
+      "src_app_app",
+      "src_app_appcontent",
+      "src_app_collectionandcraft",
+      "src_app_contact",
+      "src_app_floatingwhatsapp",
+      "src_app_footer",
+      "src_app_home",
+      "src_app_jsx",
+      "src_main_container",
+      "src_main_jsx",
+      "src_main_root"
+    ],
+    "5": [
+      "components_extrasections_extrasections",
+      "src_carousel_buildsrcset",
+      "src_carousel_carousel",
+      "src_carousel_cn",
+      "src_carousel_jsx",
+      "src_carousel_productcard",
+      "src_carousel_products",
+      "src_components_extrasections_jsx"
+    ],
+    "6": [
+      "safina_bags_co_vite_config_manualchunks",
+      "vite_config_js"
+    ],
+    "7": [
+      "components_footer_footer",
+      "src_components_footer_jsx"
+    ],
+    "8": [
+      "postcss_config_js"
+    ],
+    "9": [
+      "tailwind_config_js"
+    ]
+  },
+  "cohesion": {},
+  "god_nodes": [
+    {
+      "id": "utils_motion_staggercontainer",
+      "label": "staggerContainer()",
+      "degree": 7
+    },
+    {
+      "id": "utils_motion_usea11yvariants",
+      "label": "useA11yVariants()",
+      "degree": 7
+    },
+    {
+      "id": "services_geminiservice_sendmessage",
+      "label": "sendMessage()",
+      "degree": 6
+    },
+    {
+      "id": "components_navbar_prefetchroute",
+      "label": "prefetchRoute()",
+      "degree": 4
+    },
+    {
+      "id": "data_reviewsdata_getreviews",
+      "label": "getReviews()",
+      "degree": 4
+    },
+    {
+      "id": "hooks_useseo_useseo",
+      "label": "useSEO()",
+      "degree": 4
+    },
+    {
+      "id": "utils_motion_staggerchild",
+      "label": "staggerChild",
+      "degree": 4
+    },
+    {
+      "id": "utils_motion_viewportonce",
+      "label": "viewportOnce",
+      "degree": 4
+    },
+    {
+      "id": "components_fullreviewsystem_fullreviewsystem",
+      "label": "FullReviewSystem()",
+      "degree": 3
+    },
+    {
+      "id": "components_reviewspreview_reviewspreview",
+      "label": "ReviewsPreview()",
+      "degree": 3
+    }
+  ],
+  "surprises": [
+    {
+      "source": "ExtraSections()",
+      "target": "buildSrcSet()",
+      "source_files": [
+        "src/components/ExtraSections.jsx",
+        "src/Carousel.jsx"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source"
+    },
+    {
+      "source": "RecentOrdersGallery()",
+      "target": "staggerContainer()",
+      "source_files": [
+        "src/components/RecentOrdersGallery.jsx",
+        "src/utils/motion.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "peripheral node `RecentOrdersGallery()` unexpectedly reaches hub `staggerContainer()`"
+    },
+    {
+      "source": "FullReviewSystem()",
+      "target": "useA11yVariants()",
+      "source_files": [
+        "src/components/FullReviewSystem.jsx",
+        "src/utils/motion.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "FullReviewSystem()",
+      "target": "staggerContainer()",
+      "source_files": [
+        "src/components/FullReviewSystem.jsx",
+        "src/utils/motion.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "ReviewsPreview()",
+      "target": "useA11yVariants()",
+      "source_files": [
+        "src/components/ReviewsPreview.jsx",
+        "src/utils/motion.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    }
+  ]
+}

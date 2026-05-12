@@ -1,0 +1,2598 @@
+{
+  "nodes": [
+    {
+      "id": "postcss_config_js",
+      "label": "postcss.config.js",
+      "file_type": "code",
+      "source_file": "postcss.config.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "tailwind_config_js",
+      "label": "tailwind.config.js",
+      "file_type": "code",
+      "source_file": "tailwind.config.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "vite_config_js",
+      "label": "vite.config.js",
+      "file_type": "code",
+      "source_file": "vite.config.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "safina_bags_co_vite_config_manualchunks",
+      "label": "manualChunks()",
+      "file_type": "code",
+      "source_file": "vite.config.js",
+      "source_location": "L10"
+    },
+    {
+      "id": "src_app_jsx",
+      "label": "App.jsx",
+      "file_type": "code",
+      "source_file": "src\\App.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_app_home",
+      "label": "Home",
+      "file_type": "code",
+      "source_file": "src\\App.jsx",
+      "source_location": "L7"
+    },
+    {
+      "id": "src_app_collectionandcraft",
+      "label": "CollectionAndCraft",
+      "file_type": "code",
+      "source_file": "src\\App.jsx",
+      "source_location": "L8"
+    },
+    {
+      "id": "src_app_contact",
+      "label": "Contact",
+      "file_type": "code",
+      "source_file": "src\\App.jsx",
+      "source_location": "L9"
+    },
+    {
+      "id": "src_app_footer",
+      "label": "Footer",
+      "file_type": "code",
+      "source_file": "src\\App.jsx",
+      "source_location": "L12"
+    },
+    {
+      "id": "src_app_floatingwhatsapp",
+      "label": "FloatingWhatsApp",
+      "file_type": "code",
+      "source_file": "src\\App.jsx",
+      "source_location": "L13"
+    },
+    {
+      "id": "src_app_appcontent",
+      "label": "AppContent()",
+      "file_type": "code",
+      "source_file": "src\\App.jsx",
+      "source_location": "L15"
+    },
+    {
+      "id": "src_app_app",
+      "label": "App()",
+      "file_type": "code",
+      "source_file": "src\\App.jsx",
+      "source_location": "L68"
+    },
+    {
+      "id": "src_carousel_jsx",
+      "label": "Carousel.jsx",
+      "file_type": "code",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_carousel_cn",
+      "label": "cn()",
+      "file_type": "code",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L6"
+    },
+    {
+      "id": "src_carousel_buildsrcset",
+      "label": "buildSrcSet()",
+      "file_type": "code",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L10"
+    },
+    {
+      "id": "src_carousel_products",
+      "label": "products",
+      "file_type": "code",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L13"
+    },
+    {
+      "id": "src_carousel_productcard",
+      "label": "ProductCard()",
+      "file_type": "code",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L71"
+    },
+    {
+      "id": "src_carousel_carousel",
+      "label": "Carousel()",
+      "file_type": "code",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L120"
+    },
+    {
+      "id": "src_main_jsx",
+      "label": "main.jsx",
+      "file_type": "code",
+      "source_file": "src\\main.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_main_container",
+      "label": "container",
+      "file_type": "code",
+      "source_file": "src\\main.jsx",
+      "source_location": "L6"
+    },
+    {
+      "id": "src_main_root",
+      "label": "root",
+      "file_type": "code",
+      "source_file": "src\\main.jsx",
+      "source_location": "L9"
+    },
+    {
+      "id": "src_components_cataloguehighlight_jsx",
+      "label": "CatalogueHighlight.jsx",
+      "file_type": "code",
+      "source_file": "src\\components\\CatalogueHighlight.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_cataloguehighlight_cataloguehighlight",
+      "label": "CatalogueHighlight()",
+      "file_type": "code",
+      "source_file": "src\\components\\CatalogueHighlight.jsx",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_components_contactfaq_jsx",
+      "label": "ContactFAQ.jsx",
+      "file_type": "code",
+      "source_file": "src\\components\\ContactFAQ.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_contactfaq_contactfaq",
+      "label": "ContactFAQ()",
+      "file_type": "code",
+      "source_file": "src\\components\\ContactFAQ.jsx",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_components_extrasections_jsx",
+      "label": "ExtraSections.jsx",
+      "file_type": "code",
+      "source_file": "src\\components\\ExtraSections.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_extrasections_extrasections",
+      "label": "ExtraSections()",
+      "file_type": "code",
+      "source_file": "src\\components\\ExtraSections.jsx",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_components_floatingwhatsapp_jsx",
+      "label": "FloatingWhatsApp.jsx",
+      "file_type": "code",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_floatingwhatsapp_parsemessagecontent",
+      "label": "parseMessageContent()",
+      "file_type": "code",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L6"
+    },
+    {
+      "id": "components_floatingwhatsapp_typingdots",
+      "label": "TypingDots()",
+      "file_type": "code",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L52"
+    },
+    {
+      "id": "components_floatingwhatsapp_chatbubble",
+      "label": "ChatBubble()",
+      "file_type": "code",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L71"
+    },
+    {
+      "id": "components_floatingwhatsapp_quick_replies",
+      "label": "QUICK_REPLIES",
+      "file_type": "code",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L118"
+    },
+    {
+      "id": "components_floatingwhatsapp_loadsavedmessages",
+      "label": "loadSavedMessages()",
+      "file_type": "code",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L126"
+    },
+    {
+      "id": "components_floatingwhatsapp_floatingwhatsapp",
+      "label": "FloatingWhatsApp()",
+      "file_type": "code",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L138"
+    },
+    {
+      "id": "src_components_footer_jsx",
+      "label": "Footer.jsx",
+      "file_type": "code",
+      "source_file": "src\\components\\Footer.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_footer_footer",
+      "label": "Footer()",
+      "file_type": "code",
+      "source_file": "src\\components\\Footer.jsx",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_components_fullreviewsystem_jsx",
+      "label": "FullReviewSystem.jsx",
+      "file_type": "code",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_fullreviewsystem_fullreviewsystem",
+      "label": "FullReviewSystem()",
+      "file_type": "code",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L7"
+    },
+    {
+      "id": "src_components_hero_jsx",
+      "label": "Hero.jsx",
+      "file_type": "code",
+      "source_file": "src\\components\\Hero.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_hero_hero",
+      "label": "Hero()",
+      "file_type": "code",
+      "source_file": "src\\components\\Hero.jsx",
+      "source_location": "L3"
+    },
+    {
+      "id": "src_components_manufacturing_jsx",
+      "label": "Manufacturing.jsx",
+      "file_type": "code",
+      "source_file": "src\\components\\Manufacturing.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_manufacturing_manufacturing",
+      "label": "Manufacturing()",
+      "file_type": "code",
+      "source_file": "src\\components\\Manufacturing.jsx",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_components_marqueestats_jsx",
+      "label": "MarqueeStats.jsx",
+      "file_type": "code",
+      "source_file": "src\\components\\MarqueeStats.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_marqueestats_marqueestats",
+      "label": "MarqueeStats()",
+      "file_type": "code",
+      "source_file": "src\\components\\MarqueeStats.jsx",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_components_navbar_jsx",
+      "label": "Navbar.jsx",
+      "file_type": "code",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_navbar_prefetchroute",
+      "label": "prefetchRoute()",
+      "file_type": "code",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L7"
+    },
+    {
+      "id": "components_navbar_navbar",
+      "label": "Navbar()",
+      "file_type": "code",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L13"
+    },
+    {
+      "id": "src_components_pagetransition_jsx",
+      "label": "PageTransition.jsx",
+      "file_type": "code",
+      "source_file": "src\\components\\PageTransition.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_pagetransition_pagetransition",
+      "label": "PageTransition()",
+      "file_type": "code",
+      "source_file": "src\\components\\PageTransition.jsx",
+      "source_location": "L17"
+    },
+    {
+      "id": "src_components_recentordersgallery_jsx",
+      "label": "RecentOrdersGallery.jsx",
+      "file_type": "code",
+      "source_file": "src\\components\\RecentOrdersGallery.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_recentordersgallery_recentorders",
+      "label": "recentOrders",
+      "file_type": "code",
+      "source_file": "src\\components\\RecentOrdersGallery.jsx",
+      "source_location": "L6"
+    },
+    {
+      "id": "components_recentordersgallery_recentordersgallery",
+      "label": "RecentOrdersGallery()",
+      "file_type": "code",
+      "source_file": "src\\components\\RecentOrdersGallery.jsx",
+      "source_location": "L15"
+    },
+    {
+      "id": "src_components_reviewspreview_jsx",
+      "label": "ReviewsPreview.jsx",
+      "file_type": "code",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_reviewspreview_reviewspreview",
+      "label": "ReviewsPreview()",
+      "file_type": "code",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L8"
+    },
+    {
+      "id": "src_components_whychoose_jsx",
+      "label": "WhyChoose.jsx",
+      "file_type": "code",
+      "source_file": "src\\components\\WhyChoose.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "components_whychoose_whychoose",
+      "label": "WhyChoose()",
+      "file_type": "code",
+      "source_file": "src\\components\\WhyChoose.jsx",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_data_chatbotknowledge_js",
+      "label": "chatbotKnowledge.js",
+      "file_type": "code",
+      "source_file": "src\\data\\chatbotKnowledge.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_data_reviewsdata_js",
+      "label": "reviewsData.js",
+      "file_type": "code",
+      "source_file": "src\\data\\reviewsData.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "data_reviewsdata_initialreviews",
+      "label": "initialReviews",
+      "file_type": "code",
+      "source_file": "src\\data\\reviewsData.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "data_reviewsdata_getreviews",
+      "label": "getReviews()",
+      "file_type": "code",
+      "source_file": "src\\data\\reviewsData.js",
+      "source_location": "L8"
+    },
+    {
+      "id": "data_reviewsdata_savereview",
+      "label": "saveReview()",
+      "file_type": "code",
+      "source_file": "src\\data\\reviewsData.js",
+      "source_location": "L17"
+    },
+    {
+      "id": "src_hooks_useseo_js",
+      "label": "useSEO.js",
+      "file_type": "code",
+      "source_file": "src\\hooks\\useSEO.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "hooks_useseo_useseo",
+      "label": "useSEO()",
+      "file_type": "code",
+      "source_file": "src\\hooks\\useSEO.js",
+      "source_location": "L12"
+    },
+    {
+      "id": "src_pages_collectionandcraft_jsx",
+      "label": "CollectionAndCraft.jsx",
+      "file_type": "code",
+      "source_file": "src\\pages\\CollectionAndCraft.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "pages_collectionandcraft_collectionandcraft",
+      "label": "CollectionAndCraft()",
+      "file_type": "code",
+      "source_file": "src\\pages\\CollectionAndCraft.jsx",
+      "source_location": "L9"
+    },
+    {
+      "id": "src_pages_contact_jsx",
+      "label": "Contact.jsx",
+      "file_type": "code",
+      "source_file": "src\\pages\\Contact.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "pages_contact_contact",
+      "label": "Contact()",
+      "file_type": "code",
+      "source_file": "src\\pages\\Contact.jsx",
+      "source_location": "L6"
+    },
+    {
+      "id": "src_pages_home_jsx",
+      "label": "Home.jsx",
+      "file_type": "code",
+      "source_file": "src\\pages\\Home.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "pages_home_home",
+      "label": "Home()",
+      "file_type": "code",
+      "source_file": "src\\pages\\Home.jsx",
+      "source_location": "L8"
+    },
+    {
+      "id": "src_services_geminiservice_js",
+      "label": "geminiService.js",
+      "file_type": "code",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "services_geminiservice_responsecache",
+      "label": "responseCache",
+      "file_type": "code",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L11"
+    },
+    {
+      "id": "services_geminiservice_models",
+      "label": "MODELS",
+      "file_type": "code",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L14"
+    },
+    {
+      "id": "services_geminiservice_getapiurl",
+      "label": "getApiUrl()",
+      "file_type": "code",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L21"
+    },
+    {
+      "id": "services_geminiservice_conversationhistory",
+      "label": "conversationHistory",
+      "file_type": "code",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L25"
+    },
+    {
+      "id": "services_geminiservice_normalizetext",
+      "label": "normalizeText()",
+      "file_type": "code",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L27"
+    },
+    {
+      "id": "services_geminiservice_trimhistory",
+      "label": "trimHistory()",
+      "file_type": "code",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L31"
+    },
+    {
+      "id": "services_geminiservice_getlocalresponse",
+      "label": "getLocalResponse()",
+      "file_type": "code",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L37"
+    },
+    {
+      "id": "services_geminiservice_resetconversation",
+      "label": "resetConversation()",
+      "file_type": "code",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L95"
+    },
+    {
+      "id": "services_geminiservice_sendmessage",
+      "label": "sendMessage()",
+      "file_type": "code",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L105"
+    },
+    {
+      "id": "src_utils_motion_js",
+      "label": "motion.js",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "utils_motion_easeout",
+      "label": "easeOut",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "utils_motion_smoothspring",
+      "label": "smoothSpring",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L16"
+    },
+    {
+      "id": "utils_motion_gentlespring",
+      "label": "gentleSpring",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L24"
+    },
+    {
+      "id": "utils_motion_pagevariants",
+      "label": "pageVariants",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L33"
+    },
+    {
+      "id": "utils_motion_pagevariantsreduced",
+      "label": "pageVariantsReduced",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L57"
+    },
+    {
+      "id": "utils_motion_fadeupvariants",
+      "label": "fadeUpVariants",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L66"
+    },
+    {
+      "id": "utils_motion_staggercontainer",
+      "label": "staggerContainer()",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L79"
+    },
+    {
+      "id": "utils_motion_staggerchild",
+      "label": "staggerChild",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L91"
+    },
+    {
+      "id": "utils_motion_slidefromleft",
+      "label": "slideFromLeft",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L104"
+    },
+    {
+      "id": "utils_motion_scalereveal",
+      "label": "scaleReveal",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L116"
+    },
+    {
+      "id": "utils_motion_cardhover",
+      "label": "cardHover",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L131"
+    },
+    {
+      "id": "utils_motion_imagehover",
+      "label": "imageHover",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L137"
+    },
+    {
+      "id": "utils_motion_starpop",
+      "label": "starPop",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L143"
+    },
+    {
+      "id": "utils_motion_mobilemenuoverlay",
+      "label": "mobileMenuOverlay",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L151"
+    },
+    {
+      "id": "utils_motion_mobilemenudrawer",
+      "label": "mobileMenuDrawer",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L157"
+    },
+    {
+      "id": "utils_motion_mobilemenustagger",
+      "label": "mobileMenuStagger",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L177"
+    },
+    {
+      "id": "utils_motion_mobilemenuitem",
+      "label": "mobileMenuItem",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L186"
+    },
+    {
+      "id": "utils_motion_viewportonce",
+      "label": "viewportOnce",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L198"
+    },
+    {
+      "id": "utils_motion_viewportoncedeep",
+      "label": "viewportOnceDeep",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L199"
+    },
+    {
+      "id": "utils_motion_usea11yvariants",
+      "label": "useA11yVariants()",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L207"
+    },
+    {
+      "id": "utils_motion_getreducedfallback",
+      "label": "getReducedFallback()",
+      "file_type": "code",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L213"
+    }
+  ],
+  "edges": [
+    {
+      "source": "vite_config_js",
+      "target": "vite",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "vite.config.js",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "vite_config_js",
+      "target": "plugin_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "vite.config.js",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "vite_config_js",
+      "target": "safina_bags_co_vite_config_manualchunks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "vite.config.js",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\App.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\App.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_components_navbar_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\App.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_components_pagetransition_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\App.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_app_home",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\App.jsx",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_app_collectionandcraft",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\App.jsx",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_app_contact",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\App.jsx",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_app_footer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\App.jsx",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_app_floatingwhatsapp",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\App.jsx",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_app_appcontent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\App.jsx",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_app_app",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\App.jsx",
+      "source_location": "L68",
+      "weight": 1.0
+    },
+    {
+      "source": "src_carousel_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_carousel_jsx",
+      "target": "embla_carousel_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_carousel_jsx",
+      "target": "clsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_carousel_jsx",
+      "target": "tailwind_merge",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_carousel_jsx",
+      "target": "src_carousel_cn",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_carousel_jsx",
+      "target": "src_carousel_buildsrcset",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "src_carousel_jsx",
+      "target": "src_carousel_products",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "src_carousel_jsx",
+      "target": "src_carousel_productcard",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L71",
+      "weight": 1.0
+    },
+    {
+      "source": "src_carousel_jsx",
+      "target": "src_carousel_carousel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\Carousel.jsx",
+      "source_location": "L120",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\main.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_jsx",
+      "target": "client",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\main.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_jsx",
+      "target": "c_users_hp_desktop_safina_bags_co_src_index_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\main.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_jsx",
+      "target": "src_app_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\main.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_jsx",
+      "target": "src_main_container",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\main.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_jsx",
+      "target": "src_main_root",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\main.jsx",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_cataloguehighlight_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\CatalogueHighlight.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_cataloguehighlight_jsx",
+      "target": "framer_motion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\CatalogueHighlight.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_cataloguehighlight_jsx",
+      "target": "components_cataloguehighlight_cataloguehighlight",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\CatalogueHighlight.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_contactfaq_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ContactFAQ.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_contactfaq_jsx",
+      "target": "framer_motion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ContactFAQ.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_contactfaq_jsx",
+      "target": "components_contactfaq_contactfaq",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ContactFAQ.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_extrasections_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ExtraSections.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_extrasections_jsx",
+      "target": "framer_motion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ExtraSections.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_extrasections_jsx",
+      "target": "components_extrasections_extrasections",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ExtraSections.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_floatingwhatsapp_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_floatingwhatsapp_jsx",
+      "target": "framer_motion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_floatingwhatsapp_jsx",
+      "target": "src_services_geminiservice_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_floatingwhatsapp_jsx",
+      "target": "services_geminiservice_sendmessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_floatingwhatsapp_jsx",
+      "target": "services_geminiservice_resetconversation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_floatingwhatsapp_jsx",
+      "target": "components_floatingwhatsapp_parsemessagecontent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_floatingwhatsapp_jsx",
+      "target": "components_floatingwhatsapp_typingdots",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L52",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_floatingwhatsapp_jsx",
+      "target": "components_floatingwhatsapp_chatbubble",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L71",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_floatingwhatsapp_jsx",
+      "target": "components_floatingwhatsapp_quick_replies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L118",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_floatingwhatsapp_jsx",
+      "target": "components_floatingwhatsapp_loadsavedmessages",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L126",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_floatingwhatsapp_jsx",
+      "target": "components_floatingwhatsapp_floatingwhatsapp",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L138",
+      "weight": 1.0
+    },
+    {
+      "source": "components_floatingwhatsapp_chatbubble",
+      "target": "components_floatingwhatsapp_parsemessagecontent",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FloatingWhatsApp.jsx",
+      "source_location": "L73",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_footer_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Footer.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_footer_jsx",
+      "target": "framer_motion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Footer.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_footer_jsx",
+      "target": "components_footer_footer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Footer.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_fullreviewsystem_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_fullreviewsystem_jsx",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_fullreviewsystem_jsx",
+      "target": "framer_motion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_fullreviewsystem_jsx",
+      "target": "src_data_reviewsdata_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_fullreviewsystem_jsx",
+      "target": "data_reviewsdata_getreviews",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_fullreviewsystem_jsx",
+      "target": "data_reviewsdata_savereview",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_fullreviewsystem_jsx",
+      "target": "src_utils_motion_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_fullreviewsystem_jsx",
+      "target": "utils_motion_starpop",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_fullreviewsystem_jsx",
+      "target": "utils_motion_staggercontainer",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_fullreviewsystem_jsx",
+      "target": "utils_motion_staggerchild",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_fullreviewsystem_jsx",
+      "target": "utils_motion_viewportonce",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_fullreviewsystem_jsx",
+      "target": "utils_motion_usea11yvariants",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_fullreviewsystem_jsx",
+      "target": "components_fullreviewsystem_fullreviewsystem",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_hero_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Hero.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_hero_jsx",
+      "target": "components_hero_hero",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Hero.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_manufacturing_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Manufacturing.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_manufacturing_jsx",
+      "target": "framer_motion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Manufacturing.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_manufacturing_jsx",
+      "target": "components_manufacturing_manufacturing",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Manufacturing.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_marqueestats_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\MarqueeStats.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_marqueestats_jsx",
+      "target": "framer_motion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\MarqueeStats.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_marqueestats_jsx",
+      "target": "components_marqueestats_marqueestats",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\MarqueeStats.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_jsx",
+      "target": "react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_jsx",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_jsx",
+      "target": "framer_motion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_jsx",
+      "target": "src_utils_motion_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_jsx",
+      "target": "utils_motion_mobilemenuoverlay",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_jsx",
+      "target": "utils_motion_mobilemenudrawer",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_jsx",
+      "target": "utils_motion_mobilemenustagger",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_jsx",
+      "target": "utils_motion_mobilemenuitem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_jsx",
+      "target": "components_navbar_prefetchroute",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_jsx",
+      "target": "components_navbar_navbar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "components_navbar_prefetchroute",
+      "target": "src_pages_home_jsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "components_navbar_prefetchroute",
+      "target": "src_pages_collectionandcraft_jsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "components_navbar_prefetchroute",
+      "target": "src_pages_contact_jsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\Navbar.jsx",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_pagetransition_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\PageTransition.jsx",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_pagetransition_jsx",
+      "target": "react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\PageTransition.jsx",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_pagetransition_jsx",
+      "target": "framer_motion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\PageTransition.jsx",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_pagetransition_jsx",
+      "target": "src_utils_motion_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\PageTransition.jsx",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_pagetransition_jsx",
+      "target": "utils_motion_pagevariants",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\PageTransition.jsx",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_pagetransition_jsx",
+      "target": "utils_motion_pagevariantsreduced",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\PageTransition.jsx",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_pagetransition_jsx",
+      "target": "components_pagetransition_pagetransition",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\PageTransition.jsx",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_recentordersgallery_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\RecentOrdersGallery.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_recentordersgallery_jsx",
+      "target": "framer_motion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\RecentOrdersGallery.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_recentordersgallery_jsx",
+      "target": "src_utils_motion_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\RecentOrdersGallery.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_recentordersgallery_jsx",
+      "target": "utils_motion_staggercontainer",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\RecentOrdersGallery.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_recentordersgallery_jsx",
+      "target": "utils_motion_staggerchild",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\RecentOrdersGallery.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_recentordersgallery_jsx",
+      "target": "utils_motion_cardhover",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\RecentOrdersGallery.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_recentordersgallery_jsx",
+      "target": "utils_motion_viewportonce",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\RecentOrdersGallery.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_recentordersgallery_jsx",
+      "target": "utils_motion_usea11yvariants",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\RecentOrdersGallery.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_recentordersgallery_jsx",
+      "target": "components_recentordersgallery_recentorders",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\RecentOrdersGallery.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_recentordersgallery_jsx",
+      "target": "components_recentordersgallery_recentordersgallery",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\RecentOrdersGallery.jsx",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_reviewspreview_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_reviewspreview_jsx",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_reviewspreview_jsx",
+      "target": "react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_reviewspreview_jsx",
+      "target": "src_data_reviewsdata_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_reviewspreview_jsx",
+      "target": "data_reviewsdata_getreviews",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_reviewspreview_jsx",
+      "target": "framer_motion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_reviewspreview_jsx",
+      "target": "src_utils_motion_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_reviewspreview_jsx",
+      "target": "utils_motion_staggercontainer",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_reviewspreview_jsx",
+      "target": "utils_motion_staggerchild",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_reviewspreview_jsx",
+      "target": "utils_motion_cardhover",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_reviewspreview_jsx",
+      "target": "utils_motion_viewportonce",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_reviewspreview_jsx",
+      "target": "utils_motion_usea11yvariants",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_reviewspreview_jsx",
+      "target": "components_reviewspreview_reviewspreview",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_whychoose_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\WhyChoose.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_whychoose_jsx",
+      "target": "framer_motion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\WhyChoose.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_whychoose_jsx",
+      "target": "components_whychoose_whychoose",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\components\\WhyChoose.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_data_reviewsdata_js",
+      "target": "data_reviewsdata_initialreviews",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\data\\reviewsData.js",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_data_reviewsdata_js",
+      "target": "data_reviewsdata_getreviews",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\data\\reviewsData.js",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "src_data_reviewsdata_js",
+      "target": "data_reviewsdata_savereview",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\data\\reviewsData.js",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "data_reviewsdata_savereview",
+      "target": "data_reviewsdata_getreviews",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\data\\reviewsData.js",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "src_hooks_useseo_js",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\hooks\\useSEO.js",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_hooks_useseo_js",
+      "target": "hooks_useseo_useseo",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\hooks\\useSEO.js",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_collectionandcraft_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\CollectionAndCraft.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_collectionandcraft_jsx",
+      "target": "src_hooks_useseo_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\CollectionAndCraft.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_collectionandcraft_jsx",
+      "target": "src_components_cataloguehighlight_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\CollectionAndCraft.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_collectionandcraft_jsx",
+      "target": "src_components_manufacturing_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\CollectionAndCraft.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_collectionandcraft_jsx",
+      "target": "src_components_marqueestats_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\CollectionAndCraft.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_collectionandcraft_jsx",
+      "target": "src_components_whychoose_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\CollectionAndCraft.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_collectionandcraft_jsx",
+      "target": "src_components_extrasections_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\CollectionAndCraft.jsx",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_collectionandcraft_jsx",
+      "target": "pages_collectionandcraft_collectionandcraft",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\CollectionAndCraft.jsx",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_contact_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\Contact.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_contact_jsx",
+      "target": "src_hooks_useseo_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\Contact.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_contact_jsx",
+      "target": "src_components_contactfaq_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\Contact.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_contact_jsx",
+      "target": "src_components_fullreviewsystem_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\Contact.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_contact_jsx",
+      "target": "pages_contact_contact",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\Contact.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_home_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\Home.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_home_jsx",
+      "target": "src_hooks_useseo_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\Home.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_home_jsx",
+      "target": "src_components_hero_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\Home.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_home_jsx",
+      "target": "src_carousel_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\Home.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_home_jsx",
+      "target": "src_components_recentordersgallery_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\Home.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_home_jsx",
+      "target": "src_components_reviewspreview_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\Home.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_home_jsx",
+      "target": "pages_home_home",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\pages\\Home.jsx",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "src_services_geminiservice_js",
+      "target": "src_data_chatbotknowledge_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_services_geminiservice_js",
+      "target": "data_chatbotknowledge_system_prompt",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_services_geminiservice_js",
+      "target": "services_geminiservice_responsecache",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "src_services_geminiservice_js",
+      "target": "services_geminiservice_models",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "src_services_geminiservice_js",
+      "target": "services_geminiservice_getapiurl",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "src_services_geminiservice_js",
+      "target": "services_geminiservice_conversationhistory",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "src_services_geminiservice_js",
+      "target": "services_geminiservice_normalizetext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "src_services_geminiservice_js",
+      "target": "services_geminiservice_trimhistory",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "src_services_geminiservice_js",
+      "target": "services_geminiservice_getlocalresponse",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "src_services_geminiservice_js",
+      "target": "services_geminiservice_resetconversation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L95",
+      "weight": 1.0
+    },
+    {
+      "source": "src_services_geminiservice_js",
+      "target": "services_geminiservice_sendmessage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L105",
+      "weight": 1.0
+    },
+    {
+      "source": "services_geminiservice_getlocalresponse",
+      "target": "services_geminiservice_normalizetext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L38",
+      "weight": 1.0
+    },
+    {
+      "source": "services_geminiservice_sendmessage",
+      "target": "services_geminiservice_normalizetext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L110",
+      "weight": 1.0
+    },
+    {
+      "source": "services_geminiservice_sendmessage",
+      "target": "services_geminiservice_getlocalresponse",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L115",
+      "weight": 1.0
+    },
+    {
+      "source": "services_geminiservice_sendmessage",
+      "target": "services_geminiservice_trimhistory",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L126",
+      "weight": 1.0
+    },
+    {
+      "source": "services_geminiservice_sendmessage",
+      "target": "services_geminiservice_getapiurl",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\services\\geminiService.js",
+      "source_location": "L143",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "framer_motion",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_easeout",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_smoothspring",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_gentlespring",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_pagevariants",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_pagevariantsreduced",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L57",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_fadeupvariants",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L66",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_staggercontainer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L79",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_staggerchild",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L91",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_slidefromleft",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L104",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_scalereveal",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L116",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_cardhover",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L131",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_imagehover",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L137",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_starpop",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L143",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_mobilemenuoverlay",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L151",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_mobilemenudrawer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L157",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_mobilemenustagger",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L177",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_mobilemenuitem",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L186",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_viewportonce",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L198",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_viewportoncedeep",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L199",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_usea11yvariants",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L207",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_motion_js",
+      "target": "utils_motion_getreducedfallback",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L213",
+      "weight": 1.0
+    },
+    {
+      "source": "utils_motion_usea11yvariants",
+      "target": "utils_motion_getreducedfallback",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src\\utils\\motion.js",
+      "source_location": "L209",
+      "weight": 1.0
+    },
+    {
+      "source": "components_extrasections_extrasections",
+      "target": "src_carousel_buildsrcset",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src\\components\\ExtraSections.jsx",
+      "source_location": "L133",
+      "weight": 1.0
+    },
+    {
+      "source": "components_fullreviewsystem_fullreviewsystem",
+      "target": "utils_motion_usea11yvariants",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "components_fullreviewsystem_fullreviewsystem",
+      "target": "utils_motion_staggercontainer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src\\components\\FullReviewSystem.jsx",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "components_recentordersgallery_recentordersgallery",
+      "target": "utils_motion_staggercontainer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src\\components\\RecentOrdersGallery.jsx",
+      "source_location": "L42",
+      "weight": 1.0
+    },
+    {
+      "source": "components_reviewspreview_reviewspreview",
+      "target": "utils_motion_usea11yvariants",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "components_reviewspreview_reviewspreview",
+      "target": "utils_motion_staggercontainer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src\\components\\ReviewsPreview.jsx",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "pages_collectionandcraft_collectionandcraft",
+      "target": "hooks_useseo_useseo",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src\\pages\\CollectionAndCraft.jsx",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "pages_contact_contact",
+      "target": "hooks_useseo_useseo",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src\\pages\\Contact.jsx",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "pages_home_home",
+      "target": "hooks_useseo_useseo",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src\\pages\\Home.jsx",
+      "source_location": "L9",
+      "weight": 1.0
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

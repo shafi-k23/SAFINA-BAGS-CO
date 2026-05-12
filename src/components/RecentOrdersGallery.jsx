@@ -1,0 +1,65 @@
+import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { staggerContainer, staggerChild, cardHover, viewportOnce, useA11yVariants } from '../utils/motion';
+
+// Using actual images from public/images
+const recentOrders = [
+  { id: 1, src: "/images/recdis1.webp", alt: "Dispatch Batch 1" },
+  { id: 2, src: "/images/recdis2.webp", alt: "Corporate Briefcases" },
+  { id: 3, src: "/images/recdis3.webp", alt: "Bulk Travel Bags" },
+  { id: 4, src: "/images/recdis4.webp", alt: "School Backpacks" },
+  { id: 5, src: "/images/recdis5.webp", alt: "Logistics Gear" },
+  { id: 6, src: "/images/recdis6.webp", alt: "Tech Sleeves" },
+];
+
+export default function RecentOrdersGallery() {
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <section className="py-16 md:py-24 bg-white dark:bg-[#1a2a22] transition-colors overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <motion.div 
+          className="text-center mb-12"
+          initial={prefersReducedMotion ? { opacity: 0 } : "hidden"}
+          whileInView={prefersReducedMotion ? { opacity: 1 } : "visible"}
+          viewport={viewportOnce}
+          variants={staggerChild}
+        >
+          <h2 className="text-3xl md:text-5xl font-serif text-[#1a2a22] dark:text-[#f0f5ee] mb-4">
+            Recent Dispatches
+          </h2>
+          <p className="text-[#2c3e2d] dark:text-[#8a9589] font-sans">
+            A live look at real corporate and wholesale orders leaving our factory this week.
+          </p>
+        </motion.div>
+
+        {/* Clean Minimalist Grid — GPU-accelerated cards */}
+        <motion.div 
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={prefersReducedMotion ? { visible: { transition: { staggerChildren: 0 } } } : staggerContainer()}
+        >
+          {recentOrders.map((order) => (
+            <motion.div 
+              key={order.id} 
+              variants={prefersReducedMotion ? { hidden: { opacity: 0 }, visible: { opacity: 1 } } : staggerChild}
+              whileHover={prefersReducedMotion ? {} : cardHover}
+              className="overflow-hidden rounded-xl group cursor-pointer border border-black/5 dark:border-white/5 bg-white dark:bg-[#1f3025] shadow-sm hover:shadow-lg transition-shadow duration-300 transform-gpu will-change-[transform,opacity] [backface-visibility:hidden]"
+            >
+              <div className="relative">
+                <img 
+                  src={order.src} 
+                  alt={order.alt} 
+                  className="w-full h-auto object-cover transform-gpu transition-transform duration-700 group-hover:scale-105 [backface-visibility:hidden]"
+                  loading="lazy"
+                />
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}

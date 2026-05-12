@@ -199,7 +199,7 @@ export default function ExtraSections() {
                         className="absolute inset-0 w-full h-full object-cover" 
                         loading="lazy"
                         decoding="async"
-                        fetchpriority="low"
+                        fetchPriority="low"
                       />
                     )
                   ) : (

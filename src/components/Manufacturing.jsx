@@ -61,7 +61,7 @@ export default function Manufacturing() {
             className="object-cover w-full h-full hover:scale-105 transition-transform duration-[10s]" 
             loading="lazy" 
             decoding="async"
-            fetchpriority="low"
+            fetchPriority="low"
           />
         </motion.div>
 
