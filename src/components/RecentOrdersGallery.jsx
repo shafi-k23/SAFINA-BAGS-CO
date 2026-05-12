@@ -46,13 +46,13 @@ export default function RecentOrdersGallery() {
               key={order.id} 
               variants={prefersReducedMotion ? { hidden: { opacity: 0 }, visible: { opacity: 1 } } : staggerChild}
               whileHover={prefersReducedMotion ? {} : cardHover}
-              className="shrink-0 w-[85%] sm:w-[60%] snap-center md:w-auto overflow-hidden rounded-xl group cursor-pointer border border-black/5 dark:border-white/5 bg-white dark:bg-[#8a9589] shadow-sm hover:shadow-lg transition-shadow duration-300 transform-gpu will-change-[transform,opacity] [backface-visibility:hidden]"
+              className="shrink-0 w-[85%] sm:w-[60%] snap-center md:w-auto overflow-hidden rounded-xl group cursor-pointer border border-black/5 dark:border-white/5 bg-white shadow-sm hover:shadow-lg transition-shadow duration-300 transform-gpu will-change-[transform,opacity] [backface-visibility:hidden]"
             >
-              <div className="relative">
+              <div className="relative bg-white">
                 <img 
                   src={order.src} 
                   alt={order.alt} 
-                  className="w-full h-auto object-cover transform-gpu transition-transform duration-700 group-hover:scale-105 [backface-visibility:hidden] mix-blend-darken dark:mix-blend-multiply dark:brightness-110"
+                  className="w-full h-auto object-cover transform-gpu transition-transform duration-700 group-hover:scale-105 [backface-visibility:hidden]"
                   loading="lazy"
                 />
               </div>

@@ -71,31 +71,7 @@ export default function Navbar() {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="md:hidden text-[#1a2a22] dark:text-[#eaf0e7] hover:text-primary transition-colors flex items-center justify-center p-1 relative w-[28px] h-[28px]"
           >
-            <AnimatePresence mode="wait">
-              {isMobileMenuOpen ? (
-                <motion.div
-                  key="close"
-                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotate: -90 }}
-                  animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, rotate: 0 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotate: 90 }}
-                  transition={{ duration: 0.2 }}
-                  className="absolute"
-                >
-                  <X size={28} />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="menu"
-                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotate: 90 }}
-                  animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, rotate: 0 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotate: -90 }}
-                  transition={{ duration: 0.2 }}
-                  className="absolute"
-                >
-                  <Menu size={28} />
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
           <Link
             to="/"
