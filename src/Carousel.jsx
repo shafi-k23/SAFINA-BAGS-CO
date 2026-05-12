@@ -71,7 +71,7 @@ const products = [
 const ProductCard = ({ product }) => {
   return (
     <div
-      className="relative flex flex-col h-full w-full rounded-[24px] bg-[#f2f0ea] dark:bg-[#111916] border border-outline-variant/30 dark:border-white/10 shadow-sm carousel-card"
+      className="relative flex flex-col h-full w-full rounded-[24px] bg-[#f2f0ea] dark:bg-[#8a9589] border border-outline-variant/30 dark:border-white/10 shadow-sm carousel-card"
     >
       <div className="flex flex-col h-full rounded-[24px] overflow-hidden pointer-events-none">
 
@@ -87,11 +87,11 @@ const ProductCard = ({ product }) => {
               loading="lazy"
               decoding="async"
               fetchPriority="low"
-              className="object-cover object-center w-full h-full pointer-events-none mix-blend-darken dark:mix-blend-normal"
+              className="object-cover object-center w-full h-full pointer-events-none mix-blend-darken dark:mix-blend-multiply dark:brightness-110"
             />
             : (
               <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-[#454e47] dark:text-[#8a9589] font-body text-sm tracking-widest uppercase">
+                <span className="text-[#454e47] dark:text-[#2c3e2d] font-body text-sm tracking-widest uppercase">
                   Image Pending
                 </span>
               </div>
@@ -102,7 +102,7 @@ const ProductCard = ({ product }) => {
         <div className="p-6 md:p-8 flex flex-col flex-grow">
           <div className="flex flex-wrap gap-2 mb-4">
             {product.subtitle.split('•').map((sub, i) => (
-              <span key={i} className="px-3 py-1 text-[9px] font-bold tracking-[0.2em] uppercase border border-outline-variant/40 dark:border-[#8a9589]/30 rounded-full text-[#454e47] dark:text-[#8a9589]">
+              <span key={i} className="px-3 py-1 text-[9px] font-bold tracking-[0.2em] uppercase border border-outline-variant/40 dark:border-[#8a9589]/30 rounded-full text-[#454e47] dark:text-[#2c3e2d]">
                 {sub.trim()}
               </span>
             ))}
@@ -257,9 +257,9 @@ export default function Carousel() {
 
       <div className="max-w-[1600px] mx-auto px-6 md:px-12 mb-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
         <div className="max-w-2xl">
-          <span className="block text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase font-body text-on-surface-variant dark:text-[#8a9589] mb-4">Our Catalog</span>
+          <span className="block text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase font-body text-on-surface-variant dark:text-[#2c3e2d] mb-4">Our Catalog</span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-headline text-[#1a2a22] dark:text-white leading-tight">Our Product Lines</h2>
-          <p className="mt-6 text-base md:text-lg font-body text-[#454e47] dark:text-[#8a9589] leading-relaxed">
+          <p className="mt-6 text-base md:text-lg font-body text-[#454e47] dark:text-[#2c3e2d] leading-relaxed">
             Purpose-built collections engineered for distinct operational requirements. From executive gifting to field deployments.
           </p>
         </div>
@@ -272,14 +272,14 @@ export default function Carousel() {
         <button
           onClick={scrollPrev}
           aria-label="Previous slide"
-          className="hidden md:flex items-center justify-center absolute left-3 lg:left-6 top-[40%] -translate-y-1/2 z-10 w-11 h-11 rounded-full border border-outline-variant/40 dark:border-white/10 bg-surface/80 dark:bg-[#111916]/80 backdrop-blur-sm text-on-surface-variant dark:text-[#8a9589] hover:bg-primary-container/60 dark:hover:bg-white/10 hover:text-on-surface dark:hover:text-white hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer shadow-sm"
+          className="hidden md:flex items-center justify-center absolute left-3 lg:left-6 top-[40%] -translate-y-1/2 z-10 w-11 h-11 rounded-full border border-outline-variant/40 dark:border-white/10 bg-surface/80 dark:bg-[#8a9589]/80 backdrop-blur-sm text-on-surface-variant dark:text-[#2c3e2d] hover:bg-primary-container/60 dark:hover:bg-white/10 hover:text-on-surface dark:hover:text-white hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer shadow-sm"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
         </button>
         <button
           onClick={scrollNext}
           aria-label="Next slide"
-          className="hidden md:flex items-center justify-center absolute right-3 lg:right-6 top-[40%] -translate-y-1/2 z-10 w-11 h-11 rounded-full border border-outline-variant/40 dark:border-white/10 bg-surface/80 dark:bg-[#111916]/80 backdrop-blur-sm text-on-surface-variant dark:text-[#8a9589] hover:bg-primary-container/60 dark:hover:bg-white/10 hover:text-on-surface dark:hover:text-white hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer shadow-sm"
+          className="hidden md:flex items-center justify-center absolute right-3 lg:right-6 top-[40%] -translate-y-1/2 z-10 w-11 h-11 rounded-full border border-outline-variant/40 dark:border-white/10 bg-surface/80 dark:bg-[#8a9589]/80 backdrop-blur-sm text-on-surface-variant dark:text-[#2c3e2d] hover:bg-primary-container/60 dark:hover:bg-white/10 hover:text-on-surface dark:hover:text-white hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer shadow-sm"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 6 15 12 9 18" /></svg>
         </button>

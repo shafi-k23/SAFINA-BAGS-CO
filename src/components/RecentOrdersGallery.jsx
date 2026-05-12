@@ -7,9 +7,6 @@ const recentOrders = [
   { id: 1, src: "/images/recdis1.webp", alt: "Dispatch Batch 1" },
   { id: 2, src: "/images/recdis2.webp", alt: "Corporate Briefcases" },
   { id: 3, src: "/images/recdis3.webp", alt: "Bulk Travel Bags" },
-  { id: 4, src: "/images/recdis4.webp", alt: "School Backpacks" },
-  { id: 5, src: "/images/recdis5.webp", alt: "Logistics Gear" },
-  { id: 6, src: "/images/recdis6.webp", alt: "Tech Sleeves" },
 ];
 
 export default function RecentOrdersGallery() {
