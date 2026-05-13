@@ -1,18 +1,22 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { staggerContainer, staggerChild, viewportOnce } from '../utils/motion';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="w-full bg-[#f2f4f4] dark:bg-[#111318] pt-24 pb-10">
-      <div className="max-w-screen-xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 mb-24">
+      <motion.div 
+        variants={staggerContainer()}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="max-w-screen-xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 mb-24 transform-gpu"
+      >
         
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          variants={staggerChild}
           className="flex flex-col col-span-1 md:col-span-1"
         >
           <h2 className="text-3xl font-headline mb-8 text-[#2f3331] dark:text-[#f1f3f5]">Safina Bags Co.</h2>
@@ -33,10 +37,7 @@ export default function Footer() {
         </motion.div>
 
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          variants={staggerChild}
           className="flex flex-col md:pl-12 pt-2"
         >
           <span className="font-body text-[10px] uppercase font-bold tracking-[0.2em] text-[#2f3331] dark:text-[#f1f3f5] mb-8">Capabilities</span>
@@ -49,10 +50,7 @@ export default function Footer() {
         </motion.div>
 
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          variants={staggerChild}
           className="flex flex-col pt-2"
         >
           <span className="font-body text-[10px] uppercase font-bold tracking-[0.2em] text-[#2f3331] dark:text-[#f1f3f5] mb-8">Contact Info</span>
@@ -64,10 +62,7 @@ export default function Footer() {
         </motion.div>
 
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          variants={staggerChild}
           className="flex flex-col pt-2"
         >
           <span className="font-body text-[10px] uppercase font-bold tracking-[0.2em] text-[#2f3331] dark:text-[#f1f3f5] mb-8">Manufacturing Unit</span>
@@ -81,7 +76,7 @@ export default function Footer() {
             <span>View on Map</span>
           </a>
         </motion.div>
-      </div>
+      </motion.div>
 
       <div className="px-6 md:px-12 text-center pb-8 pt-4 border-t border-[#5c5f5b] dark:border-[#a1a5a2]/10 max-w-screen-xl mx-auto w-full">
         <p className="font-body text-[8px] tracking-[0.2em] font-medium uppercase text-[#5c5f5b] dark:text-[#a1a5a2]/40">

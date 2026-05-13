@@ -1,21 +1,22 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { easeOut, mobileSafeTween, viewportOnce, viewportOnceDeep } from '../utils/motion';
 
 export default function WhyChoose() {
   const containerVariants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
-      transition: { staggerChildren: 0.1 },
+      transition: { staggerChildren: 0.06 },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 10 },
     show: {
       opacity: 1,
       y: 0,
-      transition: { type: 'spring', stiffness: 100, damping: 20 },
+      transition: mobileSafeTween,
     },
   };
 
@@ -55,10 +56,10 @@ export default function WhyChoose() {
   return (
     <section className="max-w-screen-2xl mx-auto pt-4 md:pt-6 pb-6 md:pb-16 px-6 md:px-12 bg-surface-container-lowest dark:bg-[#0a0f0c]" id="why-choose">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
+        viewport={viewportOnce}
+        transition={{ duration: 0.45, ease: easeOut }}
         className="text-center mb-10 md:mb-12"
       >
         <h2 className="text-4xl md:text-5xl font-headline text-[#1a2a22] dark:text-white mb-6">Why Choose Safina</h2>
@@ -71,14 +72,14 @@ export default function WhyChoose() {
         variants={containerVariants}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: "-50px" }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        viewport={viewportOnceDeep}
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transform-gpu"
       >
         {features.map((feature, idx) => (
           <motion.div 
             key={idx}
             variants={itemVariants}
-            className="p-8 bg-surface-container-low dark:bg-[#111916] rounded-2xl flex gap-4 transition-transform hover:-translate-y-1 hover:shadow-lg border border-transparent dark:border-white/5"
+            className="p-8 bg-surface-container-low dark:bg-[#111916] rounded-2xl flex gap-4 transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg border border-transparent dark:border-white/5"
           >
             <div className="material-symbols-outlined text-[40px] text-primary dark:text-[#c5d5bf] opacity-80 leading-none">
               {feature.icon}

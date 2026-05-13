@@ -1,21 +1,22 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { mobileSafeTween, viewportOnceDeep } from '../utils/motion';
 
 export default function MarqueeStats() {
   const containerVariants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
-      transition: { staggerChildren: 0.1 },
+      transition: { staggerChildren: 0.06 },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 12 },
     show: {
       opacity: 1,
       y: 0,
-      transition: { type: 'spring', stiffness: 100, damping: 20 },
+      transition: mobileSafeTween,
     },
   };
 
@@ -41,8 +42,8 @@ export default function MarqueeStats() {
           variants={containerVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-50px" }}
-          className="max-w-screen-xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 text-center"
+          viewport={viewportOnceDeep}
+          className="max-w-screen-xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 text-center transform-gpu"
         >
           <motion.div variants={itemVariants}>
             <div className="flex items-baseline justify-center leading-none mb-2">

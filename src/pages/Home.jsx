@@ -5,6 +5,8 @@ import Carousel from '../Carousel';
 import RecentOrdersGallery from '../components/RecentOrdersGallery';
 import ReviewsPreview from '../components/ReviewsPreview';
 
+import MobileNextStep from '../components/MobileNextStep';
+
 export default function Home() {
   useSEO({
     title: "Safina Bags | Premium B2B Backpack Manufacturers in Bengaluru",
@@ -20,6 +22,10 @@ export default function Home() {
       </div>
       <RecentOrdersGallery />
       <ReviewsPreview />
+      <MobileNextStep 
+        primaryText="Explore Our Products" 
+        primaryTo="/manufacturing"
+      />
     </div>
   );
 }

@@ -70,6 +70,9 @@ body { margin: 0; padding: 0; overflow-x: hidden; }
 }
 .animate-infinite-scroll {
   animation: infinite-scroll 25s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0,0,0);
 }
 
 /* ── Carousel GPU-compositing & containment ── */
@@ -79,6 +82,30 @@ body { margin: 0; padding: 0; overflow-x: hidden; }
 /* Disable pointer-events on images during drag to prevent hit-test recalc */
 .carousel-dragging .carousel-card img {
   pointer-events: none !important;
+}
+
+/* ── Mobile-specific animation optimizations ── */
+@media (max-width: 767px) {
+  /* Reduce floating badge animation intensity on mobile */
+  .animate-float-hardware {
+    animation-duration: 5s;
+  }
+  
+  /* Simpler hero entrance on mobile to avoid jank */
+  .hero-image-enter {
+    animation-duration: 0.8s;
+  }
+  
+  /* Faster marquee on mobile so it doesn't feel too slow */
+  .animate-infinite-scroll {
+    animation-duration: 18s;
+  }
+}
+
+/* ── Mobile Next Step CTA ── */
+.mobile-next-cta {
+  backface-visibility: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* -- Animation Overhaul Fallbacks & Optimizations -- */
@@ -95,3 +122,18 @@ body { margin: 0; padding: 0; overflow-x: hidden; }
   will-change: transform, opacity;
 }
 
+/* ── Mobile bottom nav spacing ── */
+@media (max-width: 767px) {
+  .home-page,
+  .collection-page,
+  .contact-page {
+    padding-bottom: 8px;
+  }
+}
+
+/* ── Smooth scroll behavior (except on reduced motion) ── */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

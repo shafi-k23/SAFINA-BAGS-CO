@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { mobileSafeTween, viewportOnce } from '../utils/motion';
 
 export default function ContactFAQ() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -64,11 +65,11 @@ export default function ContactFAQ() {
     <>
       <section className="max-w-screen-xl mx-auto py-12 md:py-16 px-6 md:px-12 bg-surface dark:bg-[#0a0f0c]" id="faq">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-10 md:mb-12"
+          viewport={viewportOnce}
+          transition={mobileSafeTween}
+          className="text-center mb-10 md:mb-12 transform-gpu"
         >
           <span className="block text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase font-body text-on-surface-variant dark:text-[#8a9589] mb-4">Clear the Details</span>
           <h2 className="text-4xl md:text-5xl font-headline text-[#1a2a22] dark:text-white mb-6">Frequently Asked Questions</h2>
@@ -76,11 +77,11 @@ export default function ContactFAQ() {
         </motion.div>
 
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="space-y-4 max-w-3xl mx-auto"
+          viewport={viewportOnce}
+          transition={{ ...mobileSafeTween, delay: 0.1 }}
+          className="space-y-4 max-w-3xl mx-auto transform-gpu"
         >
           {qas.map((item, idx) => (
             <details key={idx} className="group bg-surface-container-lowest dark:bg-[#111916] rounded-xl border border-outline-variant/20 dark:border-white/10 shadow-sm hover:shadow-md transition-shadow">
@@ -98,9 +99,9 @@ export default function ContactFAQ() {
         <motion.div 
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ delay: 0.4 }}
-          className="text-center mt-12"
+          viewport={viewportOnce}
+          transition={{ duration: 0.4 }}
+          className="text-center mt-12 transform-gpu"
         >
           <a href="#contact" className="inline-flex items-center space-x-2 text-sm font-bold tracking-widest uppercase text-primary dark:text-[#c5d5bf] hover:text-[#1a2a22] dark:hover:text-white transition-colors group p-2">
             <span>Still have questions? Talk to our team</span>
@@ -129,11 +130,11 @@ export default function ContactFAQ() {
             
             {/* Contact Info */}
             <motion.div 
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: -16 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-              className="flex flex-col justify-center h-full lg:py-6"
+              viewport={viewportOnce}
+              transition={mobileSafeTween}
+              className="flex flex-col justify-center h-full lg:py-6 transform-gpu"
             >
               <div>
                 <span className="block text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase font-body text-on-surface-variant dark:text-[#8a9589] mb-4">Inquiries</span>
@@ -167,10 +168,11 @@ export default function ContactFAQ() {
 
             {/* Web3Forms Contact Form */}
             <motion.div 
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 16 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={viewportOnce}
+              transition={{ ...mobileSafeTween, delay: 0.1 }}
+              className="transform-gpu"
             >
               <form id="contactForm" onSubmit={handleFormSubmit} className="bg-surface-container-lowest dark:bg-[#172019] p-8 md:p-12 rounded-2xl shadow-sm border border-outline-variant/20 dark:border-white/10 relative">
                 <input type="hidden" name="access_key" value="a539b4fa-79d2-406b-a019-96b5d74496b1" />

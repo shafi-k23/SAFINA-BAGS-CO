@@ -6,6 +6,8 @@ import MarqueeStats from '../components/MarqueeStats';
 import WhyChoose from '../components/WhyChoose';
 import ExtraSections from '../components/ExtraSections';
 
+import MobileNextStep from '../components/MobileNextStep';
+
 export default function CollectionAndCraft() {
   useSEO({
     title: "Collection & Craft | Safina Bags Co.",
@@ -29,6 +31,12 @@ export default function CollectionAndCraft() {
       <Manufacturing />
       <WhyChoose />
       <ExtraSections />
+      <MobileNextStep 
+        primaryText="Get a Custom Quote" 
+        primaryTo="/contact"
+        secondaryText="Back to Home"
+        secondaryTo="/"
+      />
     </div>
   );
 }

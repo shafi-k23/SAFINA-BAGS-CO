@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { easeOut, mobileSafeTween, viewportOnce, viewportOnceDeep } from '../utils/motion';
 
 export default function ExtraSections() {
   const buildSrcSet = (base, widths) => widths.map((width) => `${base}-${width}.webp ${width}w`).join(", ");
@@ -159,10 +160,10 @@ export default function ExtraSections() {
     <>
       <section className="max-w-screen-2xl mx-auto py-12 md:py-16 px-6 md:px-12 bg-surface-container-low dark:bg-[#111916]" id="factory-tour">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
+          viewport={viewportOnce}
+          transition={mobileSafeTween}
           className="text-center mb-10 md:mb-12"
         >
           <span className="block text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase font-body text-on-surface-variant dark:text-[#8a9589] mb-4">Behind the Seams</span>
@@ -178,11 +179,11 @@ export default function ExtraSections() {
               {col.map((item, itemIdx) => (
                 <motion.div 
                   key={itemIdx}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.5, delay: (colIdx * 0.1) + (itemIdx * 0.1) }}
-                  className={`group relative w-full overflow-hidden bg-[#c5d5bf] dark:bg-[#1c2620] rounded-2xl flex flex-col items-center justify-center shadow-sm border border-outline-variant/20 dark:border-white/5 transition-transform duration-500 md:hover:-translate-y-1 md:hover:shadow-xl ${item.orientation === 'vertical' ? 'aspect-[3/4]' : 'aspect-video'}`}
+                  viewport={viewportOnceDeep}
+                  transition={{ duration: 0.4, ease: easeOut, delay: (colIdx * 0.05) + (itemIdx * 0.05) }}
+                  className={`group relative w-full overflow-hidden bg-[#c5d5bf] dark:bg-[#1c2620] rounded-2xl flex flex-col items-center justify-center shadow-sm border border-outline-variant/20 dark:border-white/5 transition-transform duration-300 md:hover:-translate-y-1 md:hover:shadow-xl transform-gpu ${item.orientation === 'vertical' ? 'aspect-[3/4]' : 'aspect-video'}`}
                 >
                   {item.src ? (
                     item.type === 'video' ? (
@@ -218,10 +219,10 @@ export default function ExtraSections() {
 
       <section className="max-w-screen-2xl mx-auto py-12 md:py-16 px-6 md:px-12 bg-[#0a0f0c] text-[#f0f5ee]" id="custom-branding">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
+          viewport={viewportOnce}
+          transition={mobileSafeTween}
           className="text-center mb-10 md:mb-12"
         >
           <span className="block text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase text-[#8a9589] mb-4">Value Addition</span>
@@ -235,11 +236,11 @@ export default function ExtraSections() {
           {brandingOptions.map((option, idx) => (
             <motion.div 
               key={idx}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="bg-[#111916] border border-[#8a9589]/20 rounded-2xl p-8 transition-all shadow-sm md:hover:-translate-y-2 md:hover:shadow-xl"
+              viewport={viewportOnceDeep}
+              transition={{ duration: 0.4, ease: easeOut, delay: idx * 0.06 }}
+              className="bg-[#111916] border border-[#8a9589]/20 rounded-2xl p-8 transition-all duration-200 shadow-sm md:hover:-translate-y-2 md:hover:shadow-xl transform-gpu"
             >
               <span className="material-symbols-outlined text-3xl mb-4 text-[#c5d5bf]">{option.icon}</span>
               <h3 className="text-xl font-headline font-bold mb-3">{option.title}</h3>
@@ -251,10 +252,10 @@ export default function ExtraSections() {
 
       <section className="max-w-screen-2xl mx-auto py-12 md:py-16 px-6 md:px-12 bg-surface-container-lowest dark:bg-[#111916]" id="industries">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
+          viewport={viewportOnce}
+          transition={mobileSafeTween}
           className="max-w-3xl mb-10 md:mb-12"
         >
           <span className="block text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase font-body text-on-surface-variant dark:text-[#8a9589] mb-4">Client Segments</span>
@@ -268,11 +269,11 @@ export default function ExtraSections() {
           {industries.map((ind, idx) => (
              <motion.div 
               key={idx}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
-              className="p-6 bg-surface-container-low dark:bg-[#172019] rounded-xl border border-outline-variant/30 dark:border-white/10 flex flex-col items-center text-center"
+              viewport={viewportOnceDeep}
+              transition={{ duration: 0.35, ease: easeOut, delay: idx * 0.04 }}
+              className="p-6 bg-surface-container-low dark:bg-[#172019] rounded-xl border border-outline-variant/30 dark:border-white/10 flex flex-col items-center text-center transform-gpu"
             >
               <span className="material-symbols-outlined text-3xl text-primary dark:text-[#c5d5bf] mb-3">{ind.icon}</span>
               <span className="text-sm font-bold font-body text-[#1a2a22] dark:text-white">{ind.title}</span>

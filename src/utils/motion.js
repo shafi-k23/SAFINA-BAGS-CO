@@ -4,6 +4,9 @@
  * 
  * Design philosophy: Apple / linear.app — smooth, understated, no bounce.
  * Only animate transform + opacity to maintain 60fps and avoid CLS.
+ * 
+ * MOBILE-FIRST: All transforms are small (≤12px) to avoid compositor jank
+ * on mid-range phones. Springs replaced with tween eases for consistency.
  */
 import { useReducedMotion } from 'framer-motion';
 
@@ -28,26 +31,35 @@ export const gentleSpring = {
   mass: 0.8,
 };
 
+/**
+ * Mobile-safe tween — replaces springs in whileInView animations.
+ * Tweens are deterministic (no physics simulation), cheaper to compute,
+ * and won't overshoot/oscillate on 60Hz mobile screens.
+ */
+export const mobileSafeTween = {
+  duration: 0.45,
+  ease: easeOut,
+};
+
 // ─── Page Transition Variants ────────────────────────────────────────────────
 
 export const pageVariants = {
   initial: {
     opacity: 0,
-    y: 8,
+    y: 6,
   },
   animate: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.4,
+      duration: 0.35,
       ease: easeOut,
     },
   },
   exit: {
     opacity: 0,
-    y: -4,
     transition: {
-      duration: 0.2,
+      duration: 0.15,
       ease: [0.4, 0, 1, 1],
     },
   },
@@ -64,62 +76,54 @@ export const pageVariantsReduced = {
 
 /** Fade-up reveal for sections entering the viewport */
 export const fadeUpVariants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.55,
-      ease: easeOut,
-    },
+    transition: mobileSafeTween,
   },
 };
 
 /** Container variant with staggered children */
-export const staggerContainer = (staggerDelay = 0.08) => ({
+export const staggerContainer = (staggerDelay = 0.06) => ({
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
       staggerChildren: staggerDelay,
-      delayChildren: 0.1,
+      delayChildren: 0.05,
     },
   },
 });
 
 /** Child variant for stagger groups — fade + slide up */
 export const staggerChild = {
-  hidden: { opacity: 0, y: 14 },
+  hidden: { opacity: 0, y: 10 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.5,
-      ease: easeOut,
-    },
+    transition: mobileSafeTween,
   },
 };
 
-/** Slide-from-left for Manufacturing steps */
+/** Slide-from-left for Manufacturing steps — tween instead of spring */
 export const slideFromLeft = {
-  hidden: { opacity: 0, x: -20 },
+  hidden: { opacity: 0, x: -12 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: {
-      ...gentleSpring,
-    },
+    transition: mobileSafeTween,
   },
 };
 
 /** Scale reveal for images */
 export const scaleReveal = {
-  hidden: { opacity: 0, scale: 0.94 },
+  hidden: { opacity: 0, scale: 0.96 },
   visible: {
     opacity: 1,
     scale: 1,
     transition: {
-      duration: 0.7,
+      duration: 0.5,
       ease: easeOut,
     },
   },
@@ -129,7 +133,7 @@ export const scaleReveal = {
 
 /** Hover scale for cards — subtle, no CLS */
 export const cardHover = {
-  scale: 1.025,
+  scale: 1.02,
   transition: { duration: 0.3, ease: easeOut },
 };
 
@@ -150,8 +154,8 @@ export const starPop = {
 
 export const mobileMenuOverlay = {
   initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { duration: 0.25 } },
-  exit: { opacity: 0, transition: { duration: 0.2 } },
+  animate: { opacity: 1, transition: { duration: 0.2 } },
+  exit: { opacity: 0, transition: { duration: 0.15 } },
 };
 
 export const mobileMenuDrawer = {
@@ -159,16 +163,14 @@ export const mobileMenuDrawer = {
   animate: {
     x: 0,
     transition: {
-      type: 'spring',
-      stiffness: 300,
-      damping: 34,
-      mass: 0.9,
+      duration: 0.3,
+      ease: easeOut,
     },
   },
   exit: {
     x: '-100%',
     transition: {
-      duration: 0.25,
+      duration: 0.2,
       ease: [0.4, 0, 1, 1],
     },
   },
@@ -177,18 +179,18 @@ export const mobileMenuDrawer = {
 export const mobileMenuStagger = {
   animate: {
     transition: {
-      staggerChildren: 0.06,
-      delayChildren: 0.15,
+      staggerChildren: 0.04,
+      delayChildren: 0.1,
     },
   },
 };
 
 export const mobileMenuItem = {
-  initial: { opacity: 0, x: -16 },
+  initial: { opacity: 0, x: -10 },
   animate: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.3, ease: easeOut },
+    transition: { duration: 0.25, ease: easeOut },
   },
 };
 
@@ -197,8 +199,8 @@ export const mobileMenuItem = {
 /** Consistent viewport settings for whileInView.
  *  Positive margin triggers animation BEFORE element enters viewport,
  *  so motion is already in-progress by the time the user sees it — no jarring pop. */
-export const viewportOnce = { once: true, margin: '100px' };
-export const viewportOnceDeep = { once: true, margin: '50px' };
+export const viewportOnce = { once: true, margin: '80px' };
+export const viewportOnceDeep = { once: true, margin: '40px' };
 
 // ─── Accessibility Helper ────────────────────────────────────────────────────
 

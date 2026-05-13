@@ -1,21 +1,22 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { easeOut, mobileSafeTween, viewportOnce } from '../utils/motion';
 
 export default function Manufacturing() {
   const containerVariants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
-      transition: { staggerChildren: 0.15 },
+      transition: { staggerChildren: 0.08 },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, x: -30 },
+    hidden: { opacity: 0, x: -12 },
     show: {
       opacity: 1,
       x: 0,
-      transition: { type: 'spring', stiffness: 100, damping: 20 },
+      transition: mobileSafeTween,
     },
   };
 
@@ -47,11 +48,11 @@ export default function Manufacturing() {
       <div className="grid items-center grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
         
         <motion.div 
-          initial={{ scale: 0.9, opacity: 0 }}
+          initial={{ scale: 0.96, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1 }}
-          className="w-full aspect-square md:aspect-auto h-full min-h-[500px] overflow-hidden bg-[#131b16] rounded-2xl flex items-center justify-center"
+          viewport={viewportOnce}
+          transition={{ duration: 0.6, ease: easeOut }}
+          className="w-full aspect-square md:aspect-auto h-full min-h-[500px] overflow-hidden bg-[#131b16] rounded-2xl flex items-center justify-center transform-gpu"
         >
           <img 
             src="images/image-2.webp" 
@@ -69,7 +70,8 @@ export default function Manufacturing() {
            variants={containerVariants}
            initial="hidden"
            whileInView="show"
-           viewport={{ once: true, margin: "-100px" }}
+           viewport={viewportOnce}
+           className="transform-gpu"
         >
           <motion.h2 variants={itemVariants} className="mb-6 text-4xl md:text-5xl font-headline text-[#1a2a22] dark:text-white leading-tight">
             Our Backpack Manufacturing Process

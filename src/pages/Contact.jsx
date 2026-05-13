@@ -3,6 +3,8 @@ import useSEO from '../hooks/useSEO';
 import ContactFAQ from '../components/ContactFAQ';
 import FullReviewSystem from '../components/FullReviewSystem';
 
+import MobileNextStep from '../components/MobileNextStep';
+
 export default function Contact() {
   useSEO({
     title: "Contact & Quotes | Safina Bags Co.",
@@ -14,6 +16,10 @@ export default function Contact() {
     <div className="contact-page pt-20">
       <ContactFAQ />
       <FullReviewSystem />
+      <MobileNextStep 
+        primaryText="Explore Our Products" 
+        primaryTo="/manufacturing"
+      />
     </div>
   );
 }

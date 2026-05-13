@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { mobileSafeTween, viewportOnce } from '../utils/motion';
 
 export default function CatalogueHighlight() {
   const cataloguePath = '/Catlouge.pdf';
@@ -22,11 +23,11 @@ export default function CatalogueHighlight() {
     >
       <div className="max-w-screen-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-120px' }}
-          transition={{ duration: 0.65 }}
-          className="relative isolate overflow-hidden rounded-[28px] md:rounded-[34px] border border-outline-variant/30 dark:border-[#a6b0a3]/20 bg-gradient-to-br from-[#f5f2e8] via-[#e9efe4] to-[#d8e4d2] dark:from-[#141c17] dark:via-[#1b271f] dark:to-[#101812] p-7 md:p-12 shadow-[0_14px_40px_-28px_rgba(26,42,34,0.45)] dark:shadow-[0_16px_46px_-30px_rgba(0,0,0,0.75)]"
+          viewport={viewportOnce}
+          transition={mobileSafeTween}
+          className="relative isolate overflow-hidden rounded-[28px] md:rounded-[34px] border border-outline-variant/30 dark:border-[#a6b0a3]/20 bg-gradient-to-br from-[#f5f2e8] via-[#e9efe4] to-[#d8e4d2] dark:from-[#141c17] dark:via-[#1b271f] dark:to-[#101812] p-7 md:p-12 shadow-[0_14px_40px_-28px_rgba(26,42,34,0.45)] dark:shadow-[0_16px_46px_-30px_rgba(0,0,0,0.75)] transform-gpu"
         >
           <div className="pointer-events-none absolute -top-20 -left-20 h-48 w-48 rounded-full bg-[#c5d5bf]/50 blur-3xl dark:bg-[#8a9589]/20" />
           <div className="pointer-events-none absolute -bottom-24 -right-16 h-56 w-56 rounded-full bg-[#a6b0a3]/45 blur-3xl dark:bg-[#c5d5bf]/20" />

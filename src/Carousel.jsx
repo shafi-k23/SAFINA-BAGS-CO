@@ -126,7 +126,7 @@ export default function Carousel() {
       dragFree: false,
       containScroll: false,
       skipSnaps: false,
-      duration: 28,
+      duration: 22,
       slidesToScroll: 1,
       watchDrag: true,
       // Mobile browsers trigger frequent viewport resizes (URL bar show/hide), which can
