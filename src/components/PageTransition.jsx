@@ -11,7 +11,7 @@
  */
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { m as motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { pageVariants, pageVariantsReduced } from '../utils/motion';
 
 export default function PageTransition({ children }) {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { sendMessage, resetConversation } from '../services/geminiService';
 
 // ── Parse message text into plain text + clickable links ──

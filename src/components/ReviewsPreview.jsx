@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Star } from 'lucide-react';
+
 import { Link } from 'react-router-dom';
 import { getReviews } from '../data/reviewsData';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion, useReducedMotion } from 'framer-motion';
 import { staggerContainer, staggerChild, cardHover, viewportOnce, useA11yVariants } from '../utils/motion';
 
 export default function ReviewsPreview() {
@@ -50,7 +50,7 @@ export default function ReviewsPreview() {
             >
               <div className="flex gap-1 mb-4 text-[#d4af37]">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={18} fill={i < review.rating ? "currentColor" : "none"} className={i < review.rating ? "text-[#d4af37]" : "text-gray-300 dark:text-gray-600"} />
+                  <span key={i} className={`material-symbols-outlined text-[18px] ${i < review.rating ? "text-[#d4af37]" : "text-gray-300 dark:text-gray-600"}`}>star</span>
                 ))}
               </div>
               <p className="text-[#2c3e2d] dark:text-[#c5d5bf] font-sans mb-6 line-clamp-3">

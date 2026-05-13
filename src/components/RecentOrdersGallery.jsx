@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion, useReducedMotion } from 'framer-motion';
 import { staggerContainer, staggerChild, cardHover, viewportOnce, useA11yVariants } from '../utils/motion';
 
 // Using actual images from public/images

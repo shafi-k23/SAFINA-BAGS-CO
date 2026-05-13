@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { mobileSafeTween, viewportOnce } from '../utils/motion';
 
 export default function CatalogueHighlight() {

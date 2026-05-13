@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { easeOut, mobileSafeTween, viewportOnce } from '../utils/motion';
 
 export default function Manufacturing() {

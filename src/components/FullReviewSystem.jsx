@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Star } from 'lucide-react';
-import { motion, useReducedMotion, AnimatePresence } from 'framer-motion';
+
+import { m as motion, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { getReviews, saveReview } from '../data/reviewsData';
 import { starPop, staggerContainer, staggerChild, viewportOnce, useA11yVariants } from '../utils/motion';
 
@@ -76,11 +76,11 @@ export default function FullReviewSystem() {
                     className="focus:outline-none"
                     whileTap={prefersReducedMotion ? {} : starPop}
                   >
-                    <Star 
-                      size={32} 
-                      fill={star <= formData.rating ? "#d4af37" : "none"} 
-                      className={star <= formData.rating ? "text-[#d4af37] transition-colors" : "text-gray-300 dark:text-gray-600 transition-colors"} 
-                    />
+                    <span 
+                      className={`material-symbols-outlined text-[32px] ${star <= formData.rating ? "text-[#d4af37] transition-colors" : "text-gray-300 dark:text-gray-600 transition-colors"}`}
+                    >
+                      star
+                    </span>
                   </motion.button>
                 ))}
               </div>
@@ -145,7 +145,7 @@ export default function FullReviewSystem() {
                     </div>
                     <div className="flex gap-1">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} size={14} fill={i < review.rating ? "#d4af37" : "none"} className={i < review.rating ? "text-[#d4af37]" : "text-gray-300"} />
+                        <span key={i} className={`material-symbols-outlined text-[14px] ${i < review.rating ? "text-[#d4af37]" : "text-gray-300"}`}>star</span>
                       ))}
                     </div>
                   </div>

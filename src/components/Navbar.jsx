@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Menu, X, Moon, Sun } from 'lucide-react';
-import { animate, AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+
+import { animate, AnimatePresence, m as motion, useReducedMotion } from 'framer-motion';
 import { mobileMenuOverlay, mobileMenuDrawer, mobileMenuStagger, mobileMenuItem } from '../utils/motion';
 
 const prefetchRoute = (path) => {
@@ -71,7 +71,7 @@ export default function Navbar() {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="md:hidden text-[#1a2a22] dark:text-[#eaf0e7] hover:text-primary transition-colors flex items-center justify-center p-1 relative w-[28px] h-[28px]"
           >
-            {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            {isMobileMenuOpen ? <span className="material-symbols-outlined text-[28px]">close</span> : <span className="material-symbols-outlined text-[28px]">menu</span>}
           </button>
           <Link
             to="/"
@@ -114,7 +114,7 @@ export default function Navbar() {
             className="text-[#1a2a22] dark:text-[#ffffff] hover:text-primary transition-colors pr-2 flex items-center justify-center"
             aria-label="Toggle Dark Mode"
           >
-            {isDark ? <Sun size={20} /> : <Moon size={20} />}
+            {isDark ? <span className="material-symbols-outlined text-[20px]">light_mode</span> : <span className="material-symbols-outlined text-[20px]">dark_mode</span>}
           </button>
           <Link
             to="/contact"
@@ -133,7 +133,7 @@ export default function Navbar() {
             className="text-[#1a2a22] dark:text-[#eaf0e7] flex items-center justify-center p-1 transition-colors"
             aria-label="Toggle Dark Mode"
           >
-            {isDark ? <Sun size={24} /> : <Moon size={24} />}
+            {isDark ? <span className="material-symbols-outlined text-[24px]">light_mode</span> : <span className="material-symbols-outlined text-[24px]">dark_mode</span>}
           </button>
           <Link
             to="/contact"
