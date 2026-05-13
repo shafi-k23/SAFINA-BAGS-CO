@@ -22,7 +22,10 @@ export default function MarqueeStats() {
 
   return (
     <>
-      <div className="w-full py-4 overflow-hidden bg-[#1a2a22] dark:bg-[#000000] relative flex flex-nowrap mb-0">
+      <div 
+        className="w-full py-4 overflow-hidden bg-[#1a2a22] dark:bg-[#000000] relative flex flex-nowrap mb-0"
+        style={{ contain: "paint layout" }}
+      >
         <div className="animate-infinite-scroll flex shrink-0 whitespace-nowrap min-w-full gap-6">
           <span className="text-sm tracking-[0.2em] uppercase text-white font-body px-6">500+ COMPANIES TRUST OUR QUALITY</span> <span className="text-[#2c3e2d] dark:text-[#8a9589]">✦</span>
           <span className="text-sm tracking-[0.2em] uppercase text-white font-body px-6">10,000+ BAGS MANUFACTURED MONTHLY</span> <span className="text-[#2c3e2d] dark:text-[#8a9589]">✦</span>

@@ -221,8 +221,7 @@ export default function Carousel() {
     const onWheel = (event) => {
       // Only act on horizontal gestures
       if (Math.abs(event.deltaX) < 1) return;
-      event.preventDefault();
-
+      
       // Accumulate delta from the trackpad gesture
       wheelDeltaRef.current += event.deltaX;
 
@@ -244,7 +243,7 @@ export default function Carousel() {
       }
     };
 
-    viewportNode.addEventListener("wheel", onWheel, { passive: false });
+    viewportNode.addEventListener("wheel", onWheel, { passive: true });
 
     return () => {
       viewportNode.removeEventListener("wheel", onWheel);
