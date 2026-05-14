@@ -26,11 +26,29 @@ export default function RecentOrdersGallery() {
   const [isZoomed, setIsZoomed] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
 
-  const handleMouseMove = (e) => {
+  const handleInteractionMove = (e) => {
+    let clientX, clientY;
+    
+    // Check if it's a touch event or mouse event
+    if (e.touches && e.touches.length > 0) {
+      clientX = e.touches[0].clientX;
+      clientY = e.touches[0].clientY;
+    } else {
+      clientX = e.clientX;
+      clientY = e.clientY;
+    }
+    
+    if (clientX === undefined) return;
+
     const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - left) / width) * 100;
-    const y = ((e.clientY - top) / height) * 100;
-    setMousePos({ x, y });
+    const x = ((clientX - left) / width) * 100;
+    const y = ((clientY - top) / height) * 100;
+    
+    // Clamp values between 0 and 100 so it doesn't move outside bounds
+    setMousePos({ 
+      x: Math.max(0, Math.min(100, x)), 
+      y: Math.max(0, Math.min(100, y)) 
+    });
   };
 
   return (
@@ -52,18 +70,20 @@ export default function RecentOrdersGallery() {
         </motion.div>
 
         {/* Master / Detail Gallery Layout */}
-        <div className="flex flex-col md:flex-row gap-4 md:gap-6 md:h-[80vh] min-h-[500px]">
+        <div className="flex flex-col md:flex-row gap-4 md:gap-6 md:h-[80vh] md:min-h-[500px]">
           
           {/* Main Hero Image with Zoom Feature */}
           <motion.div 
-            className="w-full md:w-4/5 h-[350px] md:h-full rounded-2xl overflow-hidden bg-white shadow-lg relative flex items-center justify-center cursor-zoom-in"
+            className={`w-full md:w-4/5 h-[420px] sm:h-[480px] md:h-full rounded-2xl overflow-hidden bg-white shadow-lg relative flex items-center justify-center cursor-zoom-in ${isZoomed ? 'touch-none' : ''}`}
             initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={viewportOnce}
             transition={{ duration: 0.5 }}
-            onMouseMove={handleMouseMove}
+            onMouseMove={handleInteractionMove}
+            onTouchMove={handleInteractionMove}
             onMouseEnter={() => setIsZoomed(true)}
             onMouseLeave={() => setIsZoomed(false)}
+            onClick={() => setIsZoomed(!isZoomed)}
           >
             <AnimatePresence mode="wait">
               <motion.img

@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
 
 import { m as motion, useReducedMotion, AnimatePresence } from 'framer-motion';
-import { getReviews, saveReview } from '../data/reviewsData';
+import { getReviews } from '../data/reviewsData';
 import { starPop, staggerContainer, staggerChild, viewportOnce, useA11yVariants } from '../utils/motion';
 
 export default function FullReviewSystem() {
   const [reviews, setReviews] = useState([]);
   const [formData, setFormData] = useState({ name: '', rating: 5, comment: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -17,24 +18,42 @@ export default function FullReviewSystem() {
   const listContainer = useA11yVariants(staggerContainer(0.05));
   const listItem = useA11yVariants(staggerChild);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.comment) return;
 
-    const newReview = {
-      id: Date.now(),
-      name: formData.name,
-      rating: formData.rating,
-      comment: formData.comment,
-      date: new Date().toISOString()
-    };
+    setIsSubmitting(true);
 
-    const updated = saveReview(newReview);
-    setReviews(updated);
-    setSubmitted(true);
-    setFormData({ name: '', rating: 5, comment: '' });
-    
-    setTimeout(() => setSubmitted(false), 3000);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          access_key: "a539b4fa-79d2-406b-a019-96b5d74496b1",
+          subject: "New Customer Review Submitted",
+          from_name: "Safina Reviews Portal",
+          name: formData.name,
+          rating: formData.rating + " Stars",
+          review_comment: formData.comment
+        })
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        setSubmitted(true);
+        setFormData({ name: '', rating: 5, comment: '' });
+        
+        setTimeout(() => setSubmitted(false), 5000);
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -99,19 +118,20 @@ export default function FullReviewSystem() {
 
             <motion.button 
               type="submit"
+              disabled={isSubmitting}
               whileHover={prefersReducedMotion ? {} : { scale: 1.02 }}
               whileTap={prefersReducedMotion ? {} : { scale: 0.98 }}
-              className="w-full py-4 bg-primary text-on-primary font-label uppercase tracking-widest rounded-lg transition-colors bg-[#1a2a22] text-[#ffffff] dark:bg-[#c5d5bf] dark:text-[#1a2a22] will-change-transform"
+              className={`w-full py-4 text-on-primary font-label uppercase tracking-widest rounded-lg transition-colors text-[#ffffff] dark:text-[#1a2a22] will-change-transform ${isSubmitting || submitted ? 'bg-gray-400 dark:bg-gray-500 cursor-not-allowed' : 'bg-primary bg-[#1a2a22] dark:bg-[#c5d5bf]'}`}
             >
               <AnimatePresence mode="wait">
                 <motion.span
-                  key={submitted ? "thanks" : "submit"}
+                  key={submitted ? "thanks" : isSubmitting ? "submitting" : "submit"}
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   className="block"
                 >
-                  {submitted ? "Thank You!" : "Submit Review"}
+                  {submitted ? "Review Submitted" : isSubmitting ? "Sending..." : "Submit Review"}
                 </motion.span>
               </AnimatePresence>
             </motion.button>
