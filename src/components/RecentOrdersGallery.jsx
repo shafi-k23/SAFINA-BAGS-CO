@@ -23,6 +23,15 @@ const recentOrders = [
 export default function RecentOrdersGallery() {
   const prefersReducedMotion = useReducedMotion();
   const [activeImage, setActiveImage] = useState(recentOrders[0]);
+  const [isZoomed, setIsZoomed] = useState(false);
+  const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
+
+  const handleMouseMove = (e) => {
+    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - left) / width) * 100;
+    const y = ((e.clientY - top) / height) * 100;
+    setMousePos({ x, y });
+  };
 
   return (
     <section className="py-8 md:py-12 bg-white dark:bg-[#1a2a22] transition-colors overflow-hidden flex flex-col justify-center">
@@ -43,15 +52,18 @@ export default function RecentOrdersGallery() {
         </motion.div>
 
         {/* Master / Detail Gallery Layout */}
-        <div className="flex flex-col md:flex-row gap-4 md:gap-6 md:h-[65vh] max-h-[700px] min-h-[450px]">
+        <div className="flex flex-col md:flex-row gap-4 md:gap-6 md:h-[80vh] min-h-[500px]">
           
-          {/* Main Hero Image */}
+          {/* Main Hero Image with Zoom Feature */}
           <motion.div 
-            className="w-full md:w-4/5 h-[350px] md:h-full rounded-2xl overflow-hidden bg-white shadow-lg border border-gray-100 dark:bg-black/20 dark:border-white/5 relative flex items-center justify-center p-2"
+            className="w-full md:w-4/5 h-[350px] md:h-full rounded-2xl overflow-hidden bg-white shadow-lg border border-gray-100 dark:bg-black/20 dark:border-white/5 relative flex items-center justify-center p-2 cursor-zoom-in"
             initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={viewportOnce}
             transition={{ duration: 0.5 }}
+            onMouseMove={handleMouseMove}
+            onMouseEnter={() => setIsZoomed(true)}
+            onMouseLeave={() => setIsZoomed(false)}
           >
             <AnimatePresence mode="wait">
               <motion.img
@@ -59,10 +71,11 @@ export default function RecentOrdersGallery() {
                 src={activeImage.src}
                 alt={activeImage.alt}
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                animate={{ opacity: 1, scale: isZoomed ? 2.5 : 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className="w-full h-full object-contain drop-shadow-xl"
+                style={{ transformOrigin: `${mousePos.x}% ${mousePos.y}%` }}
+                className="w-full h-full object-contain drop-shadow-xl pointer-events-none"
                 loading="lazy"
               />
             </AnimatePresence>
