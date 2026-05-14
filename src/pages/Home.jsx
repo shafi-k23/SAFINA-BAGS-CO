@@ -15,7 +15,7 @@ export default function Home() {
   });
 
   return (
-    <div className="home-page pt-4 md:pt-8">
+    <div className="home-page pt-1 md:pt-4">
       <Hero />
       <div className="my-2 md:my-4">
         <Carousel />

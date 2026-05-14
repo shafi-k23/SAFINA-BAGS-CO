@@ -71,7 +71,7 @@ const products = [
 const ProductCard = ({ product }) => {
   return (
     <div
-      className="relative flex flex-col h-full w-full rounded-[24px] bg-[#f2f0ea] dark:bg-[#8a9589] border border-outline-variant/30 dark:border-white/10 shadow-sm carousel-card"
+      className="relative flex flex-col h-full w-full rounded-[24px] bg-[#f2f0ea] dark:bg-white border border-outline-variant/30 dark:border-white/10 shadow-sm carousel-card"
     >
       <div className="flex flex-col h-full rounded-[24px] overflow-hidden pointer-events-none">
 
@@ -107,7 +107,7 @@ const ProductCard = ({ product }) => {
               </span>
             ))}
           </div>
-          <h3 className="text-xl md:text-2xl font-headline text-[#1a2a22] dark:text-white leading-tight pointer-events-auto pb-4">
+          <h3 className="text-xl md:text-2xl font-headline text-[#1a2a22] dark:text-[#1a2a22] leading-tight pointer-events-auto pb-4">
             {product.title}
           </h3>
         </div>
