@@ -1,6 +1,6 @@
-import React from 'react';
-import { m as motion, useReducedMotion } from 'framer-motion';
-import { staggerContainer, staggerChild, cardHover, viewportOnce, useA11yVariants } from '../utils/motion';
+import React, { useState } from 'react';
+import { m as motion, useReducedMotion, AnimatePresence } from 'framer-motion';
+import { staggerContainer, staggerChild, viewportOnce } from '../utils/motion';
 
 // Using actual images from public/images
 const recentOrders = [
@@ -22,12 +22,13 @@ const recentOrders = [
 
 export default function RecentOrdersGallery() {
   const prefersReducedMotion = useReducedMotion();
+  const [activeImage, setActiveImage] = useState(recentOrders[0]);
 
   return (
     <section className="py-16 md:py-24 bg-white dark:bg-[#1a2a22] transition-colors overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-12">
         <motion.div 
-          className="text-center mb-12"
+          className="text-center mb-10 md:mb-14"
           initial={prefersReducedMotion ? { opacity: 0 } : "hidden"}
           whileInView={prefersReducedMotion ? { opacity: 1 } : "visible"}
           viewport={viewportOnce}
@@ -41,32 +42,65 @@ export default function RecentOrdersGallery() {
           </p>
         </motion.div>
 
-        {/* Clean Minimalist Horizontal Scroll — GPU-accelerated cards */}
-        <motion.div 
-          className="flex overflow-x-auto snap-x snap-mandatory gap-4 md:gap-6 pb-6 cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={prefersReducedMotion ? { visible: { transition: { staggerChildren: 0 } } } : staggerContainer()}
-        >
-          {recentOrders.map((order) => (
-            <motion.div 
-              key={order.id} 
-              variants={prefersReducedMotion ? { hidden: { opacity: 0 }, visible: { opacity: 1 } } : staggerChild}
-              whileHover={prefersReducedMotion ? {} : cardHover}
-              className="shrink-0 w-[85%] sm:w-[60%] md:w-[40%] lg:w-[30%] xl:w-[25%] snap-center overflow-hidden rounded-xl group cursor-pointer border border-black/5 dark:border-white/5 bg-white shadow-sm hover:shadow-lg transition-shadow duration-300 transform-gpu will-change-[transform,opacity] [backface-visibility:hidden]"
-            >
-              <div className="relative bg-white aspect-[4/3]">
+        {/* Master / Detail Gallery Layout */}
+        <div className="flex flex-col gap-4 md:gap-6">
+          
+          {/* Main Hero Image */}
+          <motion.div 
+            className="w-full aspect-[4/3] md:aspect-[16/9] rounded-2xl overflow-hidden bg-gray-100 dark:bg-black/20 shadow-md relative"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={viewportOnce}
+            transition={{ duration: 0.6 }}
+          >
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={activeImage.id}
+                src={activeImage.src}
+                alt={activeImage.alt}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4 }}
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </AnimatePresence>
+          </motion.div>
+
+          {/* Thumbnail Strip */}
+          <motion.div 
+            className="flex overflow-x-auto gap-3 pb-4 px-1 snap-x mb-[-16px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            variants={staggerContainer(0.05)}
+          >
+            {recentOrders.map((order) => (
+              <motion.div
+                key={order.id}
+                variants={staggerChild}
+                onClick={() => setActiveImage(order)}
+                className={`
+                  relative shrink-0 w-20 md:w-28 aspect-[4/3] rounded-lg overflow-hidden cursor-pointer snap-center
+                  transition-all duration-300 border-2
+                  ${activeImage.id === order.id 
+                    ? 'border-[#2c3e2d] dark:border-[#f0f5ee] shadow-md scale-105' 
+                    : 'border-transparent opacity-60 hover:opacity-100'
+                  }
+                `}
+              >
                 <img 
                   src={order.src} 
                   alt={order.alt} 
-                  className="w-full h-full object-cover transform-gpu transition-transform duration-700 group-hover:scale-105 [backface-visibility:hidden]"
+                  className="w-full h-full object-cover"
                   loading="lazy"
                 />
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+              </motion.div>
+            ))}
+          </motion.div>
+          
+        </div>
       </div>
     </section>
   );
