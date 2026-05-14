@@ -43,15 +43,15 @@ export default function RecentOrdersGallery() {
         </motion.div>
 
         {/* Master / Detail Gallery Layout */}
-        <div className="flex flex-col md:flex-row gap-3 md:gap-4 md:h-[55vh] max-h-[500px] min-h-[350px]">
+        <div className="flex flex-col md:flex-row gap-4 md:gap-6 md:h-[65vh] max-h-[700px] min-h-[450px]">
           
           {/* Main Hero Image */}
           <motion.div 
-            className="w-full md:w-3/4 h-[300px] md:h-full rounded-2xl overflow-hidden bg-gray-50 dark:bg-black/20 shadow-inner relative flex items-center justify-center p-2"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            className="w-full md:w-4/5 h-[350px] md:h-full rounded-2xl overflow-hidden bg-white shadow-lg border border-gray-100 dark:bg-black/20 dark:border-white/5 relative flex items-center justify-center p-2"
+            initial={{ opacity: 0, scale: 0.98 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={viewportOnce}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
             <AnimatePresence mode="wait">
               <motion.img
@@ -61,8 +61,8 @@ export default function RecentOrdersGallery() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
-                className="w-full h-full object-contain"
+                transition={{ duration: 0.3 }}
+                className="w-full h-full object-contain drop-shadow-xl"
                 loading="lazy"
               />
             </AnimatePresence>
@@ -70,7 +70,7 @@ export default function RecentOrdersGallery() {
 
           {/* Thumbnail Strip */}
           <motion.div 
-            className="flex md:flex-col overflow-x-auto md:overflow-y-auto md:overflow-x-hidden gap-2 pb-2 md:pb-0 px-1 md:pr-2 snap-x md:snap-y w-full md:w-1/4 h-auto md:h-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex md:flex-col overflow-x-auto md:overflow-y-auto md:overflow-x-hidden gap-3 pb-2 md:pb-0 px-1 md:pr-2 snap-x md:snap-y w-full md:w-1/5 h-auto md:h-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
@@ -82,18 +82,18 @@ export default function RecentOrdersGallery() {
                 variants={staggerChild}
                 onClick={() => setActiveImage(order)}
                 className={`
-                  relative shrink-0 w-20 md:w-full md:h-24 lg:h-28 aspect-[4/3] md:aspect-auto rounded-lg overflow-hidden cursor-pointer snap-center
-                  transition-all duration-300 border-2 bg-gray-50 dark:bg-black/40
+                  relative shrink-0 w-24 md:w-full md:h-32 lg:h-40 aspect-[4/3] md:aspect-auto rounded-lg overflow-hidden cursor-pointer snap-center
+                  transition-all duration-300 border-2 bg-white dark:bg-black/40
                   ${activeImage.id === order.id 
-                    ? 'border-[#2c3e2d] dark:border-[#f0f5ee] shadow-md scale-105' 
-                    : 'border-transparent opacity-60 hover:opacity-100'
+                    ? 'border-[#2c3e2d] dark:border-[#f0f5ee] shadow-lg scale-100 md:scale-105 z-10' 
+                    : 'border-gray-100 dark:border-white/5 opacity-50 hover:opacity-100 hover:scale-100 shadow-sm'
                   }
                 `}
               >
                 <img 
                   src={order.src} 
                   alt={order.alt} 
-                  className="w-full h-full object-contain p-1"
+                  className="w-full h-full object-contain p-2"
                   loading="lazy"
                 />
               </motion.div>
