@@ -47,7 +47,7 @@ export default function RecentOrdersGallery() {
           
           {/* Main Hero Image */}
           <motion.div 
-            className="w-full aspect-[4/3] md:aspect-[16/9] rounded-2xl overflow-hidden bg-gray-100 dark:bg-black/20 shadow-md relative"
+            className="w-full h-[350px] md:h-[500px] rounded-2xl overflow-hidden bg-gray-50 dark:bg-black/20 shadow-inner relative flex items-center justify-center p-2 md:p-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportOnce}
@@ -62,7 +62,7 @@ export default function RecentOrdersGallery() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.4 }}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
                 loading="lazy"
               />
             </AnimatePresence>
@@ -83,7 +83,7 @@ export default function RecentOrdersGallery() {
                 onClick={() => setActiveImage(order)}
                 className={`
                   relative shrink-0 w-20 md:w-28 aspect-[4/3] rounded-lg overflow-hidden cursor-pointer snap-center
-                  transition-all duration-300 border-2
+                  transition-all duration-300 border-2 bg-gray-50 dark:bg-black/40
                   ${activeImage.id === order.id 
                     ? 'border-[#2c3e2d] dark:border-[#f0f5ee] shadow-md scale-105' 
                     : 'border-transparent opacity-60 hover:opacity-100'
@@ -93,7 +93,7 @@ export default function RecentOrdersGallery() {
                 <img 
                   src={order.src} 
                   alt={order.alt} 
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain p-1"
                   loading="lazy"
                 />
               </motion.div>
