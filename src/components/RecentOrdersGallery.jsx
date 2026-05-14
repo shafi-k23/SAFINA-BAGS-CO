@@ -41,9 +41,9 @@ export default function RecentOrdersGallery() {
           </p>
         </motion.div>
 
-        {/* Clean Minimalist Grid — GPU-accelerated cards */}
+        {/* Clean Minimalist Horizontal Scroll — GPU-accelerated cards */}
         <motion.div 
-          className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:pb-0 md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex overflow-x-auto snap-x snap-mandatory gap-4 md:gap-6 pb-6 cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
@@ -54,13 +54,13 @@ export default function RecentOrdersGallery() {
               key={order.id} 
               variants={prefersReducedMotion ? { hidden: { opacity: 0 }, visible: { opacity: 1 } } : staggerChild}
               whileHover={prefersReducedMotion ? {} : cardHover}
-              className="shrink-0 w-[85%] sm:w-[60%] snap-center md:w-auto overflow-hidden rounded-xl group cursor-pointer border border-black/5 dark:border-white/5 bg-white shadow-sm hover:shadow-lg transition-shadow duration-300 transform-gpu will-change-[transform,opacity] [backface-visibility:hidden]"
+              className="shrink-0 w-[85%] sm:w-[60%] md:w-[40%] lg:w-[30%] xl:w-[25%] snap-center overflow-hidden rounded-xl group cursor-pointer border border-black/5 dark:border-white/5 bg-white shadow-sm hover:shadow-lg transition-shadow duration-300 transform-gpu will-change-[transform,opacity] [backface-visibility:hidden]"
             >
-              <div className="relative bg-white">
+              <div className="relative bg-white aspect-[4/3]">
                 <img 
                   src={order.src} 
                   alt={order.alt} 
-                  className="w-full h-auto object-cover transform-gpu transition-transform duration-700 group-hover:scale-105 [backface-visibility:hidden]"
+                  className="w-full h-full object-cover transform-gpu transition-transform duration-700 group-hover:scale-105 [backface-visibility:hidden]"
                   loading="lazy"
                 />
               </div>
