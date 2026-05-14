@@ -4,9 +4,20 @@ import { staggerContainer, staggerChild, cardHover, viewportOnce, useA11yVariant
 
 // Using actual images from public/images
 const recentOrders = [
-  { id: 1, src: "/images/recdis1.webp", alt: "Dispatch Batch 1" },
-  { id: 2, src: "/images/recdis2.webp", alt: "Corporate Briefcases" },
-  { id: 3, src: "/images/recdis3.webp", alt: "Bulk Travel Bags" },
+  { id: 1, src: "/images/recdis (1).webp", alt: "Dispatch Batch 1" },
+  { id: 2, src: "/images/recdis (2).webp", alt: "Dispatch Batch 2" },
+  { id: 3, src: "/images/recdis (3).webp", alt: "Dispatch Batch 3" },
+  { id: 4, src: "/images/recdis (4).webp", alt: "Dispatch Batch 4" },
+  { id: 5, src: "/images/recdis (5).webp", alt: "Dispatch Batch 5" },
+  { id: 6, src: "/images/recdis (6).webp", alt: "Dispatch Batch 6" },
+  { id: 7, src: "/images/recdis (7).webp", alt: "Dispatch Batch 7" },
+  { id: 8, src: "/images/recdis (8).webp", alt: "Dispatch Batch 8" },
+  { id: 9, src: "/images/recdis (9).webp", alt: "Dispatch Batch 9" },
+  { id: 10, src: "/images/recdis (10).webp", alt: "Dispatch Batch 10" },
+  { id: 11, src: "/images/recdis (11).webp", alt: "Dispatch Batch 11" },
+  { id: 12, src: "/images/recdis12.webp", alt: "Dispatch Batch 12" },
+  { id: 13, src: "/images/recdis13.webp", alt: "Dispatch Batch 13" },
+  { id: 14, src: "/images/recdis14.webp", alt: "Dispatch Batch 14" },
 ];
 
 export default function RecentOrdersGallery() {
