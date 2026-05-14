@@ -56,7 +56,7 @@ export default function RecentOrdersGallery() {
           
           {/* Main Hero Image with Zoom Feature */}
           <motion.div 
-            className="w-full md:w-4/5 h-[350px] md:h-full rounded-2xl overflow-hidden bg-white shadow-lg border border-gray-100 dark:bg-black/20 dark:border-white/5 relative flex items-center justify-center p-2 cursor-zoom-in"
+            className="w-full md:w-4/5 h-[350px] md:h-full rounded-2xl overflow-hidden bg-white shadow-lg relative flex items-center justify-center cursor-zoom-in"
             initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={viewportOnce}
@@ -75,7 +75,7 @@ export default function RecentOrdersGallery() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
                 style={{ transformOrigin: `${mousePos.x}% ${mousePos.y}%` }}
-                className="w-full h-full object-contain drop-shadow-xl pointer-events-none"
+                className="w-full h-full object-contain pointer-events-none"
                 loading="lazy"
               />
             </AnimatePresence>
