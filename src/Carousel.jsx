@@ -87,7 +87,7 @@ const ProductCard = ({ product }) => {
               loading="lazy"
               decoding="async"
               fetchPriority="low"
-              className="object-cover object-center w-full h-full pointer-events-none mix-blend-darken dark:mix-blend-multiply dark:brightness-110"
+              className="object-cover object-center w-full h-full pointer-events-none carousel-card-img"
             />
             : (
               <div className="absolute inset-0 flex items-center justify-center">

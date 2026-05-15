@@ -113,6 +113,22 @@ body { margin: 0; padding: 0; overflow-x: hidden; }
     /* Prevent any layout shift inside cards during swipe */
     contain: layout style paint;
   }
+  /* On mobile: NO blend modes / filters — they kill GPU compositing */
+  .carousel-card-img {
+    mix-blend-mode: normal !important;
+    filter: none !important;
+  }
+}
+
+/* Carousel card images: blend effects only on desktop where GPU can handle it */
+@media (min-width: 768px) {
+  .carousel-card-img {
+    mix-blend-mode: darken;
+  }
+  .dark .carousel-card-img {
+    mix-blend-mode: multiply;
+    filter: brightness(1.1);
+  }
 }
 
 /* ── Mobile-specific animation optimizations ── */
