@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { m as motion, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { staggerContainer, staggerChild, viewportOnce } from '../utils/motion';
 
@@ -20,36 +20,183 @@ const recentOrders = [
   { id: 14, src: "/images/recdis14.webp", alt: "Dispatch Batch 14" },
 ];
 
+// Helper: distance between two touch points
+function getTouchDistance(t1, t2) {
+  return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+}
+
+// Helper: midpoint between two touch points
+function getTouchMidpoint(t1, t2) {
+  return {
+    x: (t1.clientX + t2.clientX) / 2,
+    y: (t1.clientY + t2.clientY) / 2,
+  };
+}
+
+// Detect mobile / touch device
+const isTouchDevice = () => 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
 export default function RecentOrdersGallery() {
   const prefersReducedMotion = useReducedMotion();
   const [activeImage, setActiveImage] = useState(recentOrders[0]);
-  const [isZoomed, setIsZoomed] = useState(false);
+
+  // --- Desktop zoom state (hover-based, unchanged) ---
+  const [desktopZoomed, setDesktopZoomed] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
 
-  const handleInteractionMove = (e) => {
-    let clientX, clientY;
-    
-    // Check if it's a touch event or mouse event
-    if (e.touches && e.touches.length > 0) {
-      clientX = e.touches[0].clientX;
-      clientY = e.touches[0].clientY;
-    } else {
-      clientX = e.clientX;
-      clientY = e.clientY;
-    }
-    
-    if (clientX === undefined) return;
+  // --- Mobile pinch-to-zoom state ---
+  const [mobileScale, setMobileScale] = useState(1);
+  const [mobileOrigin, setMobileOrigin] = useState({ x: 50, y: 50 });
+  const [mobilePan, setMobilePan] = useState({ x: 0, y: 0 });
 
+  const containerRef = useRef(null);
+  const pinchRef = useRef({
+    startDistance: 0,
+    startScale: 1,
+    isPinching: false,
+    lastTap: 0,
+    panStart: { x: 0, y: 0 },
+    panOffset: { x: 0, y: 0 },
+    isPanning: false,
+  });
+
+  // Reset zoom when image changes
+  useEffect(() => {
+    setMobileScale(1);
+    setMobilePan({ x: 0, y: 0 });
+    setMobileOrigin({ x: 50, y: 50 });
+    setDesktopZoomed(false);
+  }, [activeImage]);
+
+  // Clamp pan so the image doesn't fly off screen
+  const clampPan = useCallback((pan, scale) => {
+    if (scale <= 1) return { x: 0, y: 0 };
+    const maxPan = ((scale - 1) / scale) * 50;
+    return {
+      x: Math.max(-maxPan, Math.min(maxPan, pan.x)),
+      y: Math.max(-maxPan, Math.min(maxPan, pan.y)),
+    };
+  }, []);
+
+  // --- Desktop: hover zoom handlers (unchanged) ---
+  const handleMouseMove = (e) => {
     const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
-    const x = ((clientX - left) / width) * 100;
-    const y = ((clientY - top) / height) * 100;
-    
-    // Clamp values between 0 and 100 so it doesn't move outside bounds
-    setMousePos({ 
-      x: Math.max(0, Math.min(100, x)), 
-      y: Math.max(0, Math.min(100, y)) 
+    const x = ((e.clientX - left) / width) * 100;
+    const y = ((e.clientY - top) / height) * 100;
+    setMousePos({
+      x: Math.max(0, Math.min(100, x)),
+      y: Math.max(0, Math.min(100, y)),
     });
   };
+
+  // --- Mobile: pinch-to-zoom + double-tap + pan handlers ---
+  const handleTouchStart = useCallback((e) => {
+    const ref = pinchRef.current;
+
+    if (e.touches.length === 2) {
+      // Pinch start
+      e.preventDefault();
+      ref.isPinching = true;
+      ref.isPanning = false;
+      ref.startDistance = getTouchDistance(e.touches[0], e.touches[1]);
+      ref.startScale = mobileScale;
+
+      // Set zoom origin to midpoint of the two fingers
+      const rect = containerRef.current?.getBoundingClientRect();
+      if (rect) {
+        const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
+        setMobileOrigin({
+          x: ((mid.x - rect.left) / rect.width) * 100,
+          y: ((mid.y - rect.top) / rect.height) * 100,
+        });
+      }
+    } else if (e.touches.length === 1 && mobileScale > 1) {
+      // Single finger pan when zoomed
+      e.preventDefault();
+      ref.isPanning = true;
+      ref.isPinching = false;
+      ref.panStart = {
+        x: e.touches[0].clientX - mobilePan.x,
+        y: e.touches[0].clientY - mobilePan.y,
+      };
+    }
+
+    // Double-tap detection
+    if (e.touches.length === 1) {
+      const now = Date.now();
+      if (now - ref.lastTap < 300) {
+        // Double tap — toggle zoom
+        e.preventDefault();
+        if (mobileScale > 1) {
+          setMobileScale(1);
+          setMobilePan({ x: 0, y: 0 });
+        } else {
+          // Zoom into tap position
+          const rect = containerRef.current?.getBoundingClientRect();
+          if (rect) {
+            setMobileOrigin({
+              x: ((e.touches[0].clientX - rect.left) / rect.width) * 100,
+              y: ((e.touches[0].clientY - rect.top) / rect.height) * 100,
+            });
+          }
+          setMobileScale(2.5);
+          setMobilePan({ x: 0, y: 0 });
+        }
+      }
+      ref.lastTap = now;
+    }
+  }, [mobileScale, mobilePan]);
+
+  const handleTouchMove = useCallback((e) => {
+    const ref = pinchRef.current;
+
+    if (ref.isPinching && e.touches.length === 2) {
+      e.preventDefault();
+      const newDist = getTouchDistance(e.touches[0], e.touches[1]);
+      const ratio = newDist / ref.startDistance;
+      const newScale = Math.max(1, Math.min(4, ref.startScale * ratio));
+      setMobileScale(newScale);
+
+      // Update origin to follow fingers
+      const rect = containerRef.current?.getBoundingClientRect();
+      if (rect) {
+        const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
+        setMobileOrigin({
+          x: ((mid.x - rect.left) / rect.width) * 100,
+          y: ((mid.y - rect.top) / rect.height) * 100,
+        });
+      }
+
+      if (newScale <= 1) {
+        setMobilePan({ x: 0, y: 0 });
+      }
+    } else if (ref.isPanning && e.touches.length === 1 && mobileScale > 1) {
+      e.preventDefault();
+      const rawPan = {
+        x: e.touches[0].clientX - ref.panStart.x,
+        y: e.touches[0].clientY - ref.panStart.y,
+      };
+      setMobilePan(clampPan(rawPan, mobileScale));
+    }
+    // When not pinching and not zoomed in, do nothing — browser handles native scroll
+  }, [mobileScale, clampPan]);
+
+  const handleTouchEnd = useCallback((e) => {
+    const ref = pinchRef.current;
+    if (e.touches.length < 2) {
+      ref.isPinching = false;
+    }
+    if (e.touches.length === 0) {
+      ref.isPanning = false;
+      // Snap back to 1x if close enough
+      if (mobileScale < 1.15) {
+        setMobileScale(1);
+        setMobilePan({ x: 0, y: 0 });
+      }
+    }
+  }, [mobileScale]);
+
+  const isMobileZoomed = mobileScale > 1;
 
   return (
     <section className="py-8 md:py-12 bg-white dark:bg-[#1a2a22] transition-colors overflow-hidden flex flex-col justify-center">
@@ -73,30 +220,53 @@ export default function RecentOrdersGallery() {
         <div className="flex flex-col md:flex-row gap-4 md:gap-6 md:h-[80vh] md:min-h-[500px]">
           
           {/* Main Hero Image with Zoom Feature */}
-          <motion.div 
-            className={`w-full md:w-4/5 h-[420px] sm:h-[480px] md:h-full rounded-2xl overflow-hidden bg-white shadow-lg relative flex items-center justify-center cursor-zoom-in ${isZoomed ? 'touch-none' : ''}`}
+          <motion.div
+            ref={containerRef}
+            className={`w-full md:w-4/5 h-[420px] sm:h-[480px] md:h-full rounded-2xl overflow-hidden bg-white shadow-lg relative flex items-center justify-center cursor-zoom-in ${isMobileZoomed ? 'touch-none' : ''}`}
             initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={viewportOnce}
             transition={{ duration: 0.5 }}
-            onMouseMove={handleInteractionMove}
-            onTouchMove={handleInteractionMove}
-            onMouseEnter={() => setIsZoomed(true)}
-            onMouseLeave={() => setIsZoomed(false)}
-            onClick={() => setIsZoomed(!isZoomed)}
+            // Desktop-only handlers
+            onMouseMove={handleMouseMove}
+            onMouseEnter={() => setDesktopZoomed(true)}
+            onMouseLeave={() => setDesktopZoomed(false)}
+            // Mobile touch handlers (attached via native events below)
           >
+            {/* Invisible overlay to capture touch events on mobile without blocking scroll */}
+            <div
+              className="absolute inset-0 z-10 md:hidden"
+              style={{ touchAction: isMobileZoomed ? 'none' : 'pan-y' }}
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+            />
             <AnimatePresence mode="wait">
               <motion.img
                 key={activeImage.id}
                 src={activeImage.src}
                 alt={activeImage.alt}
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1, scale: isZoomed ? 2.5 : 1 }}
+                animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                style={{ transformOrigin: `${mousePos.x}% ${mousePos.y}%` }}
+                style={{
+                  // Desktop: hover zoom
+                  ...(typeof window !== 'undefined' && !isTouchDevice()
+                    ? {
+                        transform: `scale(${desktopZoomed ? 2.5 : 1})`,
+                        transformOrigin: `${mousePos.x}% ${mousePos.y}%`,
+                      }
+                    : {
+                        // Mobile: pinch zoom + pan
+                        transform: `scale(${mobileScale}) translate(${mobilePan.x}px, ${mobilePan.y}px)`,
+                        transformOrigin: `${mobileOrigin.x}% ${mobileOrigin.y}%`,
+                      }),
+                  transition: 'transform 0.15s ease-out',
+                }}
                 className="w-full h-full object-contain pointer-events-none"
                 loading="lazy"
+                draggable={false}
               />
             </AnimatePresence>
           </motion.div>
