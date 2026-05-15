@@ -76,7 +76,7 @@ const ProductCard = ({ product }) => {
       <div className="flex flex-col h-full rounded-[24px] overflow-hidden pointer-events-none">
 
         {/* Top Image Box */}
-        <div className="relative w-full aspect-[4/5] flex items-center justify-center overflow-hidden select-none bg-[#f2f0ea] dark:bg-white">
+        <div className="relative w-full aspect-[4/5] flex items-center justify-center overflow-hidden select-none">
           {product.image ?
             <img
               src={product.image}
@@ -87,7 +87,7 @@ const ProductCard = ({ product }) => {
               loading="lazy"
               decoding="async"
               fetchPriority="low"
-              className="object-contain md:object-cover object-center w-full h-full pointer-events-none carousel-card-img"
+              className="object-cover object-center w-full h-full pointer-events-none carousel-card-img"
             />
             : (
               <div className="absolute inset-0 flex items-center justify-center">
