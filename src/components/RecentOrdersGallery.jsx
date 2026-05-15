@@ -45,18 +45,22 @@ export default function RecentOrdersGallery() {
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
 
   // --- Mobile pinch-to-zoom state ---
+  // All mobile zoom uses transformOrigin: 50% 50% (center)
+  // Pan is in screen pixels via translate(), applied BEFORE scale
   const [mobileScale, setMobileScale] = useState(1);
-  const [mobileOrigin, setMobileOrigin] = useState({ x: 50, y: 50 });
   const [mobilePan, setMobilePan] = useState({ x: 0, y: 0 });
+  const [isInteracting, setIsInteracting] = useState(false);
 
   const containerRef = useRef(null);
   const pinchRef = useRef({
     startDistance: 0,
     startScale: 1,
+    startPan: { x: 0, y: 0 },
+    startMid: { x: 0, y: 0 },
     isPinching: false,
     lastTap: 0,
-    panStart: { x: 0, y: 0 },
-    panOffset: { x: 0, y: 0 },
+    panStartTouch: { x: 0, y: 0 },
+    panStartOffset: { x: 0, y: 0 },
     isPanning: false,
   });
 
@@ -64,17 +68,22 @@ export default function RecentOrdersGallery() {
   useEffect(() => {
     setMobileScale(1);
     setMobilePan({ x: 0, y: 0 });
-    setMobileOrigin({ x: 50, y: 50 });
     setDesktopZoomed(false);
+    setIsInteracting(false);
   }, [activeImage]);
 
-  // Clamp pan so the image doesn't fly off screen
+  // Clamp pan to keep the image edges within view
+  // With transform: translate(tx,ty) scale(s) and origin at center,
+  // the max pan in each direction is container_dimension * (scale - 1) / 2
   const clampPan = useCallback((pan, scale) => {
     if (scale <= 1) return { x: 0, y: 0 };
-    const maxPan = ((scale - 1) / scale) * 50;
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return pan;
+    const maxX = (rect.width * (scale - 1)) / 2;
+    const maxY = (rect.height * (scale - 1)) / 2;
     return {
-      x: Math.max(-maxPan, Math.min(maxPan, pan.x)),
-      y: Math.max(-maxPan, Math.min(maxPan, pan.y)),
+      x: Math.max(-maxX, Math.min(maxX, pan.x)),
+      y: Math.max(-maxY, Math.min(maxY, pan.y)),
     };
   }, []);
 
@@ -96,29 +105,33 @@ export default function RecentOrdersGallery() {
     if (e.touches.length === 2) {
       // Pinch start
       e.preventDefault();
+      setIsInteracting(true);
       ref.isPinching = true;
       ref.isPanning = false;
       ref.startDistance = getTouchDistance(e.touches[0], e.touches[1]);
       ref.startScale = mobileScale;
+      ref.startPan = { ...mobilePan };
 
-      // Set zoom origin to midpoint of the two fingers
+      // Store starting midpoint relative to container
       const rect = containerRef.current?.getBoundingClientRect();
       if (rect) {
         const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
-        setMobileOrigin({
-          x: ((mid.x - rect.left) / rect.width) * 100,
-          y: ((mid.y - rect.top) / rect.height) * 100,
-        });
+        ref.startMid = {
+          x: mid.x - rect.left,
+          y: mid.y - rect.top,
+        };
       }
     } else if (e.touches.length === 1 && mobileScale > 1) {
-      // Single finger pan when zoomed
+      // Single finger pan when zoomed in
       e.preventDefault();
+      setIsInteracting(true);
       ref.isPanning = true;
       ref.isPinching = false;
-      ref.panStart = {
-        x: e.touches[0].clientX - mobilePan.x,
-        y: e.touches[0].clientY - mobilePan.y,
+      ref.panStartTouch = {
+        x: e.touches[0].clientX,
+        y: e.touches[0].clientY,
       };
+      ref.panStartOffset = { ...mobilePan };
     }
 
     // Double-tap detection
@@ -127,20 +140,34 @@ export default function RecentOrdersGallery() {
       if (now - ref.lastTap < 300) {
         // Double tap — toggle zoom
         e.preventDefault();
+        setIsInteracting(false);
         if (mobileScale > 1) {
+          // Zoom out
           setMobileScale(1);
           setMobilePan({ x: 0, y: 0 });
         } else {
           // Zoom into tap position
           const rect = containerRef.current?.getBoundingClientRect();
           if (rect) {
-            setMobileOrigin({
-              x: ((e.touches[0].clientX - rect.left) / rect.width) * 100,
-              y: ((e.touches[0].clientY - rect.top) / rect.height) * 100,
+            const tapX = e.touches[0].clientX - rect.left;
+            const tapY = e.touches[0].clientY - rect.top;
+            const targetScale = 2.5;
+            // Calculate pan to center the tapped point on screen
+            // With translate(tx,ty) scale(s) and origin=center:
+            //   screen_pos = container_center + s*(point - center) + translate
+            //   To put point at screen center: translate = -s * (point - center)
+            const rawPan = {
+              x: -targetScale * (tapX - rect.width / 2),
+              y: -targetScale * (tapY - rect.height / 2),
+            };
+            const maxX = (rect.width * (targetScale - 1)) / 2;
+            const maxY = (rect.height * (targetScale - 1)) / 2;
+            setMobilePan({
+              x: Math.max(-maxX, Math.min(maxX, rawPan.x)),
+              y: Math.max(-maxY, Math.min(maxY, rawPan.y)),
             });
+            setMobileScale(targetScale);
           }
-          setMobileScale(2.5);
-          setMobilePan({ x: 0, y: 0 });
         }
       }
       ref.lastTap = now;
@@ -157,14 +184,22 @@ export default function RecentOrdersGallery() {
       const newScale = Math.max(1, Math.min(4, ref.startScale * ratio));
       setMobileScale(newScale);
 
-      // Update origin to follow fingers
+      // Keep the pinch midpoint stable on screen
       const rect = containerRef.current?.getBoundingClientRect();
       if (rect) {
         const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
-        setMobileOrigin({
-          x: ((mid.x - rect.left) / rect.width) * 100,
-          y: ((mid.y - rect.top) / rect.height) * 100,
-        });
+        const currentMid = {
+          x: mid.x - rect.left,
+          y: mid.y - rect.top,
+        };
+        const scaleFactor = newScale / ref.startScale;
+        // Pan formula: keeps the content under the initial midpoint stationary,
+        // plus follows any finger translation
+        const rawPan = {
+          x: (ref.startMid.x - rect.width / 2) * (1 - scaleFactor) + ref.startPan.x * scaleFactor + (currentMid.x - ref.startMid.x),
+          y: (ref.startMid.y - rect.height / 2) * (1 - scaleFactor) + ref.startPan.y * scaleFactor + (currentMid.y - ref.startMid.y),
+        };
+        setMobilePan(clampPan(rawPan, newScale));
       }
 
       if (newScale <= 1) {
@@ -173,8 +208,8 @@ export default function RecentOrdersGallery() {
     } else if (ref.isPanning && e.touches.length === 1 && mobileScale > 1) {
       e.preventDefault();
       const rawPan = {
-        x: e.touches[0].clientX - ref.panStart.x,
-        y: e.touches[0].clientY - ref.panStart.y,
+        x: ref.panStartOffset.x + (e.touches[0].clientX - ref.panStartTouch.x),
+        y: ref.panStartOffset.y + (e.touches[0].clientY - ref.panStartTouch.y),
       };
       setMobilePan(clampPan(rawPan, mobileScale));
     }
@@ -188,6 +223,7 @@ export default function RecentOrdersGallery() {
     }
     if (e.touches.length === 0) {
       ref.isPanning = false;
+      setIsInteracting(false);
       // Snap back to 1x if close enough
       if (mobileScale < 1.15) {
         setMobileScale(1);
@@ -231,9 +267,8 @@ export default function RecentOrdersGallery() {
             onMouseMove={handleMouseMove}
             onMouseEnter={() => setDesktopZoomed(true)}
             onMouseLeave={() => setDesktopZoomed(false)}
-            // Mobile touch handlers (attached via native events below)
           >
-            {/* Invisible overlay to capture touch events on mobile without blocking scroll */}
+            {/* Touch overlay — only on mobile; allows normal scroll when not zoomed */}
             <div
               className="absolute inset-0 z-10 md:hidden"
               style={{ touchAction: isMobileZoomed ? 'none' : 'pan-y' }}
@@ -251,18 +286,20 @@ export default function RecentOrdersGallery() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
                 style={{
-                  // Desktop: hover zoom
+                  // Desktop: hover zoom with moving origin
                   ...(typeof window !== 'undefined' && !isTouchDevice()
                     ? {
                         transform: `scale(${desktopZoomed ? 2.5 : 1})`,
                         transformOrigin: `${mousePos.x}% ${mousePos.y}%`,
+                        transition: 'transform 0.15s ease-out',
                       }
                     : {
-                        // Mobile: pinch zoom + pan
-                        transform: `scale(${mobileScale}) translate(${mobilePan.x}px, ${mobilePan.y}px)`,
-                        transformOrigin: `${mobileOrigin.x}% ${mobileOrigin.y}%`,
+                        // Mobile: center origin + translate for pan, scale for zoom
+                        transform: `translate(${mobilePan.x}px, ${mobilePan.y}px) scale(${mobileScale})`,
+                        transformOrigin: '50% 50%',
+                        // No transition during active touch = instant finger tracking
+                        transition: isInteracting ? 'none' : 'transform 0.25s ease-out',
                       }),
-                  transition: 'transform 0.15s ease-out',
                 }}
                 className="w-full h-full object-contain pointer-events-none"
                 loading="lazy"
