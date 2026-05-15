@@ -120,13 +120,15 @@ const ProductCard = ({ product }) => {
 export default function Carousel() {
   const emblaOptions = useMemo(
     () => ({
-      // Mobile defaults: keep infinite loop with one centered card.
+      // Mobile defaults: smooth infinite loop with one centered card.
       loop: true,
       align: "center",
       dragFree: false,
-      containScroll: false,
+      // 'trimSnaps' prevents invisible clone-boundary jumps that cause jitter on mobile
+      containScroll: "trimSnaps",
       skipSnaps: false,
-      duration: 22,
+      // Slower settle = smoother deceleration on mobile swipe
+      duration: 28,
       slidesToScroll: 1,
       watchDrag: true,
       // Mobile browsers trigger frequent viewport resizes (URL bar show/hide), which can
@@ -286,15 +288,15 @@ export default function Carousel() {
         <div
           ref={setRefs}
           className="relative overflow-hidden select-none carousel-viewport cursor-grab"
-          style={{ touchAction: "pan-y" }}
+          style={{ touchAction: "pan-y pinch-zoom" }}
         >
-          <div className="carousel-container flex items-stretch will-change-transform [transform:translate3d(0,0,0)]">
+          <div className="carousel-container flex items-stretch" style={{ willChange: 'transform', transform: 'translate3d(0,0,0)', backfaceVisibility: 'hidden' }}>
             {products.map((product) => {
               return (
                 <div
                   key={product.id}
                   className={cn(
-                    "carousel-slide min-w-0 px-[6px] md:px-[10px] [backface-visibility:hidden] transform-gpu",
+                    "carousel-slide min-w-0 px-[6px] md:px-[10px] transform-gpu",
                     // Mobile: 82% leaves ~9% peek on each side
                     "flex-[0_0_82%]",
                     // Tablet
@@ -303,8 +305,9 @@ export default function Carousel() {
                     "lg:flex-[0_0_30%]",
                     "xl:flex-[0_0_28%]"
                   )}
+                  style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                 >
-                  <div className="carousel-slide-inner transform-gpu">
+                  <div className="carousel-slide-inner transform-gpu" style={{ transform: 'translate3d(0,0,0)' }}>
                     <ProductCard product={product} />
                   </div>
                 </div>

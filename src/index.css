@@ -84,6 +84,37 @@ body { margin: 0; padding: 0; overflow-x: hidden; }
   pointer-events: none !important;
 }
 
+/* ── Mobile carousel smoothness ── */
+@media (max-width: 767px) {
+  .carousel-viewport {
+    /* Isolate compositing layer on mobile for jank-free swiping */
+    isolation: isolate;
+    -webkit-overflow-scrolling: touch;
+  }
+  .carousel-container {
+    /* Force GPU compositing for the entire sliding track */
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .carousel-slide {
+    /* Each slide is its own GPU layer — prevents repaint of siblings */
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .carousel-slide-inner {
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .carousel-card {
+    /* Prevent any layout shift inside cards during swipe */
+    contain: layout style paint;
+  }
+}
+
 /* ── Mobile-specific animation optimizations ── */
 @media (max-width: 767px) {
   /* Reduce floating badge animation intensity on mobile */
