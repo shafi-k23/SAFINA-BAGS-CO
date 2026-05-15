@@ -76,7 +76,7 @@ const ProductCard = ({ product }) => {
       <div className="flex flex-col h-full rounded-[24px] overflow-hidden pointer-events-none">
 
         {/* Top Image Box */}
-        <div className="relative w-full aspect-[4/5] flex items-center justify-center overflow-hidden select-none bg-[#f2f0ea] dark:bg-white">
+        <div className="relative w-full aspect-[4/5] flex items-center justify-center overflow-hidden select-none">
           {product.image ?
             <img
               src={product.image}
