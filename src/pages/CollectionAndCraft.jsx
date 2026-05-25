@@ -1,5 +1,5 @@
 import React from 'react';
-import useSEO from '../hooks/useSEO';
+import SEO from '../components/SEO';
 import CatalogueHighlight from '../components/CatalogueHighlight';
 import Manufacturing from '../components/Manufacturing';
 import MarqueeStats from '../components/MarqueeStats';
@@ -9,14 +9,13 @@ import ExtraSections from '../components/ExtraSections';
 import MobileNextStep from '../components/MobileNextStep';
 
 export default function CollectionAndCraft() {
-  useSEO({
-    title: "Collection & Craft | Safina Bags Co.",
-    description: "Explore our premium product collection and discover our 30+ years of expertise in high-quality B2B manufacturing.",
-    path: "/collection-and-craft"
-  });
-
   return (
     <div className="collection-page pt-24 md:pt-28">
+      <SEO 
+        title="Collection & Craft | Safina Bags Co."
+        description="Explore our premium product collection and discover our 30+ years of expertise in high-quality B2B manufacturing."
+        url="https://www.safinabags.com/manufacturing"
+      />
       <div className="max-w-3xl mx-auto px-6 md:px-12 text-center mb-8 md:mb-12">
         <h1 className="text-2xl md:text-3xl font-headline text-on-surface dark:text-[#f0f5ee]">
           Our Collection & Manufacturing

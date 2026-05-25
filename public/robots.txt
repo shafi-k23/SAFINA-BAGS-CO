@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://safinabags.com/sitemap.xml
+Sitemap: https://www.safinabags.com/sitemap.xml
