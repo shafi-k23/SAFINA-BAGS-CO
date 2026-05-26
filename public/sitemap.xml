@@ -1,21 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.safinabags.com/</loc>
-    <lastmod>2026-05-25</lastmod>
+    <lastmod>2026-05-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.safinabags.com/manufacturing</loc>
-    <lastmod>2026-05-25</lastmod>
+    <lastmod>2026-05-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.safinabags.com/contact</loc>
-    <lastmod>2026-05-25</lastmod>
+    <lastmod>2026-05-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.safinabags.com/videos/cutting-machine</loc>
+    <lastmod>2026-05-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.safinabags.com/images/factory-layout-horizontal.webp</video:thumbnail_loc>
+      <video:title>Bag Cutting Machine – Safina Bags Factory</video:title>
+      <video:description>Precision cutting machine in action at Safina Bags factory in Bengaluru. Watch our advanced machinery cut fabric with accuracy for premium backpack manufacturing.</video:description>
+      <video:content_loc>https://www.safinabags.com/images/CuttinMachine.mp4</video:content_loc>
+      <video:publication_date>2026-01-15T12:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.safinabags.com/videos/bag-stitching</loc>
+    <lastmod>2026-05-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.safinabags.com/images/factory-layout-vertical.webp</video:thumbnail_loc>
+      <video:title>Bag Stitching Process – Safina Bags Factory</video:title>
+      <video:description>Skilled artisans performing precision stitching at Safina Bags factory. See the craftsmanship behind every seam in our custom backpack manufacturing process.</video:description>
+      <video:content_loc>https://www.safinabags.com/images/stitching-video1-horizontal.mp4</video:content_loc>
+      <video:publication_date>2026-01-15T12:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.safinabags.com/videos/advanced-stitching</loc>
+    <lastmod>2026-05-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.safinabags.com/images/quality%20check%20vertical.webp</video:thumbnail_loc>
+      <video:title>Advanced Stitching Techniques – Safina Bags Factory</video:title>
+      <video:description>Close-up of advanced stitching techniques used at Safina Bags factory in Bengaluru for durable, high-quality backpack production.</video:description>
+      <video:content_loc>https://www.safinabags.com/images/stitching%20video2-horizontal.mp4</video:content_loc>
+      <video:publication_date>2026-01-15T12:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
 </urlset>

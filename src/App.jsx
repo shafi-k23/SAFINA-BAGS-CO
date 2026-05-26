@@ -8,6 +8,7 @@ import PageTransition from './components/PageTransition';
 const Home = lazy(() => import('./pages/Home'));
 const CollectionAndCraft = lazy(() => import('./pages/CollectionAndCraft'));
 const Contact = lazy(() => import('./pages/Contact'));
+const VideoWatch = lazy(() => import('./pages/VideoWatch'));
 
 // Global components
 const Footer = lazy(() => import('./components/Footer'));
@@ -51,6 +52,7 @@ function AppContent() {
               <Route path="/" element={<Home />} />
               <Route path="/manufacturing" element={<CollectionAndCraft />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/videos/:slug" element={<VideoWatch />} />
             </Routes>
           </PageTransition>
         </Suspense>
