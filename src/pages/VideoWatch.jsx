@@ -9,7 +9,9 @@ const VIDEO_DATA = {
     description:
       'Precision cutting machine in action at Safina Bags factory in Bengaluru. Watch our advanced machinery cut fabric with accuracy for premium backpack manufacturing.',
     contentUrl: 'https://www.safinabags.com/images/CuttinMachine.mp4',
+    localSrc: '/images/CuttinMachine.mp4',
     thumbnailUrl: 'https://www.safinabags.com/images/factory-layout-horizontal.webp',
+    localThumbnail: '/images/factory-layout-horizontal.webp',
     uploadDate: '2026-01-15T12:00:00+05:30',
     duration: 'PT30S',
     watchUrl: 'https://www.safinabags.com/videos/cutting-machine',
@@ -22,7 +24,9 @@ const VIDEO_DATA = {
     description:
       'Skilled artisans performing precision stitching at Safina Bags factory. See the craftsmanship behind every seam in our custom backpack manufacturing process.',
     contentUrl: 'https://www.safinabags.com/images/stitching-video1-horizontal.mp4',
+    localSrc: '/images/stitching-video1-horizontal.mp4',
     thumbnailUrl: 'https://www.safinabags.com/images/factory-layout-vertical.webp',
+    localThumbnail: '/images/factory-layout-vertical.webp',
     uploadDate: '2026-01-15T12:00:00+05:30',
     duration: 'PT30S',
     watchUrl: 'https://www.safinabags.com/videos/bag-stitching',
@@ -35,7 +39,9 @@ const VIDEO_DATA = {
     description:
       'Close-up of advanced stitching techniques used at Safina Bags factory in Bengaluru for durable, high-quality backpack production.',
     contentUrl: 'https://www.safinabags.com/images/stitching%20video2-horizontal.mp4',
+    localSrc: '/images/stitching%20video2-horizontal.mp4',
     thumbnailUrl: 'https://www.safinabags.com/images/quality%20check%20vertical.webp',
+    localThumbnail: '/images/quality%20check%20vertical.webp',
     uploadDate: '2026-01-15T12:00:00+05:30',
     duration: 'PT30S',
     watchUrl: 'https://www.safinabags.com/videos/advanced-stitching',
@@ -44,10 +50,9 @@ const VIDEO_DATA = {
   },
 };
 
-function VideoPlayer({ src, thumbnail }) {
+function VideoPlayer({ src, thumbnail, title }) {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
-  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     const vid = videoRef.current;
@@ -62,13 +67,6 @@ function VideoPlayer({ src, thumbnail }) {
     };
   }, []);
 
-  const handlePlay = () => {
-    setStarted(true);
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {});
-    }
-  };
-
   const handleToggle = () => {
     if (!videoRef.current) return;
     if (playing) {
@@ -82,56 +80,38 @@ function VideoPlayer({ src, thumbnail }) {
     <div
       className="relative w-full rounded-2xl overflow-hidden bg-black shadow-2xl"
       style={{ aspectRatio: '16/9' }}
-      onClick={started ? handleToggle : undefined}
+      onClick={handleToggle}
     >
-      {started ? (
-        <>
-          <video
-            ref={videoRef}
-            src={src}
-            className="w-full h-full object-contain bg-black"
-            loop
-            playsInline
-            preload="auto"
-            autoPlay
-            poster={thumbnail}
-          />
-          {/* Play/Pause overlay */}
-          <div
-            className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${playing ? 'opacity-0 hover:opacity-100' : 'opacity-100'}`}
-          >
-            <button
-              onClick={(e) => { e.stopPropagation(); handleToggle(); }}
-              aria-label={playing ? 'Pause video' : 'Play video'}
-              className="w-16 h-16 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-200"
-            >
-              <span className="material-symbols-outlined text-white text-3xl">
-                {playing ? 'pause' : 'play_arrow'}
-              </span>
-            </button>
-          </div>
-        </>
-      ) : (
-        /* Thumbnail + Big Play button before user starts */
-        <div className="absolute inset-0">
-          <img
-            src={thumbnail}
-            alt="Video thumbnail"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-            <button
-              onClick={handlePlay}
-              aria-label="Play video"
-              className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border-2 border-white/40 flex items-center justify-center shadow-2xl hover:scale-110 hover:bg-white/20 transition-all duration-200"
-            >
-              <span className="material-symbols-outlined text-white text-5xl translate-x-1">
-                play_arrow
-              </span>
-            </button>
-          </div>
-        </div>
-      )}
+      {/* 
+        CRITICAL FOR SEO: The <video> tag is ALWAYS rendered in the DOM.
+        Google's crawler needs to see the <video> element in the page source 
+        to recognize this as a "watch page". Previously, it was hidden behind 
+        a click-to-play button which meant Googlebot never saw the video tag.
+      */}
+      <video
+        ref={videoRef}
+        src={src}
+        className="w-full h-full object-contain bg-black"
+        loop
+        playsInline
+        preload="metadata"
+        poster={thumbnail}
+        aria-label={title}
+      />
+      {/* Play/Pause overlay */}
+      <div
+        className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${playing ? 'opacity-0 hover:opacity-100' : 'opacity-100'}`}
+      >
+        <button
+          onClick={(e) => { e.stopPropagation(); handleToggle(); }}
+          aria-label={playing ? 'Pause video' : 'Play video'}
+          className="w-16 h-16 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-200"
+        >
+          <span className="material-symbols-outlined text-white text-3xl">
+            {playing ? 'pause' : 'play_arrow'}
+          </span>
+        </button>
+      </div>
     </div>
   );
 }
@@ -144,6 +124,7 @@ export default function VideoWatch() {
 
   const relatedVideos = video.relatedSlugs.map((s) => VIDEO_DATA[s]);
 
+  // VideoObject structured data — rendered on the dedicated watch page only
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
@@ -154,6 +135,7 @@ export default function VideoWatch() {
     embedUrl: video.watchUrl,
     uploadDate: video.uploadDate,
     duration: video.duration,
+    isFamilyFriendly: true,
     publisher: {
       '@type': 'Organization',
       name: 'Safina Bags',
@@ -164,23 +146,54 @@ export default function VideoWatch() {
     },
   };
 
+  // BreadcrumbList structured data — helps Google understand the page hierarchy
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://www.safinabags.com/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Factory Tour',
+        item: 'https://www.safinabags.com/manufacturing',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: video.breadcrumb,
+        item: video.watchUrl,
+      },
+    ],
+  };
+
   return (
     <>
       <Helmet>
         <title>{video.title} | Safina Bags</title>
         <meta name="description" content={video.description} />
         <link rel="canonical" href={video.watchUrl} />
+        {/* Tell Google this page allows full video preview — critical for video indexing */}
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta property="og:title" content={`${video.title} | Safina Bags`} />
         <meta property="og:description" content={video.description} />
         <meta property="og:url" content={video.watchUrl} />
         <meta property="og:type" content="video.other" />
         <meta property="og:video" content={video.contentUrl} />
+        <meta property="og:video:type" content="video/mp4" />
         <meta property="og:image" content={video.thumbnailUrl} />
         <meta name="twitter:card" content="player" />
         <meta name="twitter:title" content={video.title} />
         <meta name="twitter:description" content={video.description} />
         <meta name="twitter:image" content={video.thumbnailUrl} />
+        <meta name="twitter:player" content={video.watchUrl} />
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-surface dark:bg-[#0a0f0c] pt-20 pb-16">
@@ -190,12 +203,12 @@ export default function VideoWatch() {
           <nav className="flex items-center gap-2 text-xs font-body text-on-surface-variant dark:text-[#8a9589] mb-6" aria-label="Breadcrumb">
             <Link to="/" className="hover:text-primary dark:hover:text-[#c5d5bf] transition-colors">Home</Link>
             <span className="material-symbols-outlined text-sm">chevron_right</span>
-            <Link to="/#factory-tour" className="hover:text-primary dark:hover:text-[#c5d5bf] transition-colors">Factory Tour</Link>
+            <Link to="/manufacturing#factory-tour" className="hover:text-primary dark:hover:text-[#c5d5bf] transition-colors">Factory Tour</Link>
             <span className="material-symbols-outlined text-sm">chevron_right</span>
             <span className="text-on-surface dark:text-[#f0f5ee]">{video.breadcrumb}</span>
           </nav>
 
-          {/* Title */}
+          {/* Title — using h1 is critical for SEO on watch pages */}
           <h1 className="text-3xl md:text-4xl font-headline text-[#1a2a22] dark:text-white mb-3 leading-tight">
             {video.title}
           </h1>
@@ -203,8 +216,8 @@ export default function VideoWatch() {
             {video.description}
           </p>
 
-          {/* Video Player */}
-          <VideoPlayer src={video.contentUrl} thumbnail={video.thumbnailUrl} />
+          {/* Video Player — <video> tag is always in the DOM for Googlebot */}
+          <VideoPlayer src={video.localSrc} thumbnail={video.localThumbnail} title={video.title} />
 
           {/* Meta info */}
           <div className="flex items-center gap-6 mt-5 text-xs font-body text-on-surface-variant dark:text-[#8a9589]">
@@ -221,7 +234,7 @@ export default function VideoWatch() {
           {/* Back link */}
           <div className="mt-8">
             <Link
-              to="/#factory-tour"
+              to="/manufacturing#factory-tour"
               className="inline-flex items-center gap-2 text-sm font-body font-semibold text-primary dark:text-[#c5d5bf] hover:underline underline-offset-4 transition-colors"
             >
               <span className="material-symbols-outlined text-base">arrow_back</span>
@@ -242,7 +255,7 @@ export default function VideoWatch() {
                   >
                     <div className="relative w-full" style={{ aspectRatio: '16/9' }}>
                       <img
-                        src={rel.thumbnailUrl}
+                        src={rel.localThumbnail}
                         alt={rel.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         loading="lazy"
