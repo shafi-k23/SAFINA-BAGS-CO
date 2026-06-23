@@ -9,11 +9,20 @@ export default function FullReviewSystem() {
   const [formData, setFormData] = useState({ name: '', rating: 5, comment: '' });
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [cooldownSeconds, setCooldownSeconds] = useState(0);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     setReviews(getReviews());
   }, []);
+
+  // Anti-spam cooldown timer
+  useEffect(() => {
+    if (cooldownSeconds > 0) {
+      const timer = setTimeout(() => setCooldownSeconds(cooldownSeconds - 1), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [cooldownSeconds]);
 
   const listContainer = useA11yVariants(staggerContainer(0.05));
   const listItem = useA11yVariants(staggerChild);
@@ -48,6 +57,7 @@ export default function FullReviewSystem() {
         setFormData({ name: '', rating: 5, comment: '' });
         
         setTimeout(() => setSubmitted(false), 5000);
+        setCooldownSeconds(60);
       }
     } catch (error) {
       console.error(error);
@@ -118,20 +128,20 @@ export default function FullReviewSystem() {
 
             <motion.button 
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || cooldownSeconds > 0}
               whileHover={prefersReducedMotion ? {} : { scale: 1.02 }}
               whileTap={prefersReducedMotion ? {} : { scale: 0.98 }}
-              className={`w-full py-4 text-on-primary font-label uppercase tracking-widest rounded-lg transition-colors text-[#ffffff] dark:text-[#1a2a22] will-change-transform ${isSubmitting || submitted ? 'bg-gray-400 dark:bg-gray-500 cursor-not-allowed' : 'bg-primary bg-[#1a2a22] dark:bg-[#c5d5bf]'}`}
+              className={`w-full py-4 text-on-primary font-label uppercase tracking-widest rounded-lg transition-colors text-[#ffffff] dark:text-[#1a2a22] will-change-transform ${isSubmitting || submitted || cooldownSeconds > 0 ? 'bg-gray-400 dark:bg-gray-500 cursor-not-allowed' : 'bg-primary bg-[#1a2a22] dark:bg-[#c5d5bf]'}`}
             >
               <AnimatePresence mode="wait">
                 <motion.span
-                  key={submitted ? "thanks" : isSubmitting ? "submitting" : "submit"}
+                  key={submitted ? "thanks" : isSubmitting ? "submitting" : cooldownSeconds > 0 ? "cooldown" : "submit"}
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   className="block"
                 >
-                  {submitted ? "Review Submitted" : isSubmitting ? "Sending..." : "Submit Review"}
+                  {submitted ? "Review Submitted" : isSubmitting ? "Sending..." : cooldownSeconds > 0 ? `Please wait (${cooldownSeconds}s)` : "Submit Review"}
                 </motion.span>
               </AnimatePresence>
             </motion.button>

@@ -5,6 +5,7 @@ import { mobileSafeTween, viewportOnce } from '../utils/motion';
 export default function ContactFAQ() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [cooldownSeconds, setCooldownSeconds] = useState(0);
 
   // Auto-close modal after 10 seconds
   useEffect(() => {
@@ -15,6 +16,14 @@ export default function ContactFAQ() {
       return () => clearTimeout(timer);
     }
   }, [showSuccessModal]);
+
+  // Anti-spam cooldown timer
+  useEffect(() => {
+    if (cooldownSeconds > 0) {
+      const timer = setTimeout(() => setCooldownSeconds(cooldownSeconds - 1), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [cooldownSeconds]);
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
@@ -29,6 +38,7 @@ export default function ContactFAQ() {
       const data = await response.json();
       if (data.success) {
         setShowSuccessModal(true);
+        setCooldownSeconds(60);
         e.target.reset();
       }
     } catch (error) {
@@ -221,10 +231,10 @@ export default function ContactFAQ() {
 
                 <button 
                   type="submit" 
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || cooldownSeconds > 0}
                   className="w-full px-8 py-4 text-[13px] font-bold tracking-[0.15em] uppercase text-white bg-[#1a2a22] dark:bg-[#c5d5bf] dark:text-[#172019] rounded-lg hover:bg-[#172019] dark:hover:bg-white transition-all duration-300 flex items-center justify-center space-x-3 group shadow-sm disabled:opacity-75 disabled:cursor-not-allowed"
                 >
-                  <span>{isSubmitting ? "Submitting Inquiry..." : "Submit Inquiry"}</span>
+                  <span>{isSubmitting ? "Submitting Inquiry..." : cooldownSeconds > 0 ? `Please wait (${cooldownSeconds}s)` : "Submit Inquiry"}</span>
                   {!isSubmitting && <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">east</span>}
                   {isSubmitting && <span className="material-symbols-outlined text-[18px] animate-spin">hourglass_empty</span>}
                 </button>
