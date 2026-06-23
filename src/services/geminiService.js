@@ -4,7 +4,7 @@
 import { SYSTEM_PROMPT } from '../data/chatbotKnowledge';
 
 const WHATSAPP_LINK = 'https://wa.me/919113085962';
-const PRIMARY_PHONE = '+91 91130 85920';
+const PRIMARY_PHONE = '+91 91130 85962';
 const MAX_HISTORY = 8;
 const responseCache = new Map();
 
