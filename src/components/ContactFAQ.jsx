@@ -98,22 +98,22 @@ export default function ContactFAQ() {
                 <div className="grid grid-cols-1 gap-6 mb-8">
                   <div>
                     <label htmlFor="name" className="block mb-2 text-[10px] md:text-xs tracking-[0.2em] uppercase font-body text-on-surface-variant dark:text-[#b8c4b3] font-bold">Full Name *</label>
-                    <input type="text" id="name" name="name" required className="w-full px-4 py-3 bg-[#faf8f4] dark:bg-[#0e1410] border border-outline-variant/40 dark:border-white/15 rounded-lg focus:outline-none focus:border-[#2c3e2d] dark:focus:border-[#c5d5bf] font-body text-sm text-[#1a2a22] dark:text-white transition-colors placeholder-[#8a9589] dark:placeholder-[#6b756b]" placeholder="Jane Doe" />
+                    <input type="text" id="name" autoComplete="name" name="name" required className="w-full px-4 py-3 bg-[#faf8f4] dark:bg-[#0e1410] border border-outline-variant/40 dark:border-white/15 rounded-lg focus:outline-none focus:border-[#2c3e2d] dark:focus:border-[#c5d5bf] font-body text-sm text-[#1a2a22] dark:text-white transition-colors placeholder-[#8a9589] dark:placeholder-[#6b756b]" placeholder="Jane Doe" />
                   </div>
 
                   <div>
                     <label htmlFor="company" className="block mb-2 text-[10px] md:text-xs tracking-[0.2em] uppercase font-body text-on-surface-variant dark:text-[#b8c4b3] font-bold">Company / Organization *</label>
-                    <input type="text" id="company" name="company" required className="w-full px-4 py-3 bg-[#faf8f4] dark:bg-[#0e1410] border border-outline-variant/40 dark:border-white/15 rounded-lg focus:outline-none focus:border-[#2c3e2d] dark:focus:border-[#c5d5bf] font-body text-sm text-[#1a2a22] dark:text-white transition-colors placeholder-[#8a9589] dark:placeholder-[#6b756b]" placeholder="TechCorp Ltd" />
+                    <input type="text" id="company" autoComplete="organization" name="company" required className="w-full px-4 py-3 bg-[#faf8f4] dark:bg-[#0e1410] border border-outline-variant/40 dark:border-white/15 rounded-lg focus:outline-none focus:border-[#2c3e2d] dark:focus:border-[#c5d5bf] font-body text-sm text-[#1a2a22] dark:text-white transition-colors placeholder-[#8a9589] dark:placeholder-[#6b756b]" placeholder="TechCorp Ltd" />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <label htmlFor="email" className="block mb-2 text-[10px] md:text-xs tracking-[0.2em] uppercase font-body text-on-surface-variant dark:text-[#b8c4b3] font-bold">Email Address *</label>
-                      <input type="email" id="email" name="email" required className="w-full px-4 py-3 bg-[#faf8f4] dark:bg-[#0e1410] border border-outline-variant/40 dark:border-white/15 rounded-lg focus:outline-none focus:border-[#2c3e2d] dark:focus:border-[#c5d5bf] font-body text-sm text-[#1a2a22] dark:text-white transition-colors placeholder-[#8a9589] dark:placeholder-[#6b756b]" placeholder="jane@company.com" />
+                      <input type="email" id="email" autoComplete="email" name="email" required className="w-full px-4 py-3 bg-[#faf8f4] dark:bg-[#0e1410] border border-outline-variant/40 dark:border-white/15 rounded-lg focus:outline-none focus:border-[#2c3e2d] dark:focus:border-[#c5d5bf] font-body text-sm text-[#1a2a22] dark:text-white transition-colors placeholder-[#8a9589] dark:placeholder-[#6b756b]" placeholder="jane@company.com" />
                     </div>
                     <div>
                       <label htmlFor="phone" className="block mb-2 text-[10px] md:text-xs tracking-[0.2em] uppercase font-body text-on-surface-variant dark:text-[#b8c4b3] font-bold">Phone / WhatsApp *</label>
-                      <input type="tel" id="phone" name="phone" required className="w-full px-4 py-3 bg-[#faf8f4] dark:bg-[#0e1410] border border-outline-variant/40 dark:border-white/15 rounded-lg focus:outline-none focus:border-[#2c3e2d] dark:focus:border-[#c5d5bf] font-body text-sm text-[#1a2a22] dark:text-white transition-colors placeholder-[#8a9589] dark:placeholder-[#6b756b]" placeholder="+91 90000 00000" />
+                      <input type="tel" id="phone" autoComplete="tel" name="phone" required className="w-full px-4 py-3 bg-[#faf8f4] dark:bg-[#0e1410] border border-outline-variant/40 dark:border-white/15 rounded-lg focus:outline-none focus:border-[#2c3e2d] dark:focus:border-[#c5d5bf] font-body text-sm text-[#1a2a22] dark:text-white transition-colors placeholder-[#8a9589] dark:placeholder-[#6b756b]" placeholder="+91 90000 00000" />
                     </div>
                   </div>
 

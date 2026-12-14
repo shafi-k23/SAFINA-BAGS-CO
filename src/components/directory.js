@@ -1,3 +1,4 @@
+import { PhoneGallery, Mark, usePhone } from "./Phone";
 import React from "react";
 const {createElement:h,useState,useEffect,useRef} = React;
 
@@ -18,6 +19,7 @@ export function briefMessage() {
 }
 
 export function Directory() {
+  const phone=usePhone();
   const [open,toggle]=useState(false);
   const [dark,setDark]=useState(()=>{try{return localStorage.getItem("color-theme")==="dark"}catch{return false}});
   useEffect(()=>{document.documentElement.classList.toggle("dark",dark);try{localStorage.setItem("color-theme",dark?"dark":"light")}catch{}},[dark]);
@@ -28,6 +30,7 @@ export function Directory() {
         h("feColorMatrix",{type:"matrix",values:"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 -8 -3 0 12.8",result:"silhouette"}),
         h("feComposite",{in:"SourceGraphic",in2:"silhouette",operator:"in"})))),
     h("a",{href:"/",className:"dir-brand"},h("img",{src:"/images/logo-128.webp",alt:""}),h("span",null,"SAFINA",h("small",null,"BAGS COMPANY"))),
+    phone && h("a",{className:"phone-pdf",href:"/images/safina-bags-catalogue.pdf","aria-label":"Catalogue PDF, 22 models"},h(Mark,{name:"book"}),"Catalogue"),
     h("button",{className:"dir-menu",type:"button","aria-controls":"dir-links","aria-expanded":open,onClick:()=>toggle(!open)},open?"Close":"Menu"),
     h("nav",{id:"dir-links",className:open?"dir-links open":"dir-links","aria-label":"Site directory"},
       [["/#collections","Collections"],["/manufacturing","Workshop"],["/#dispatches","Dispatches"],["/contact","Enquiries"]].map(([url,label])=>
@@ -39,6 +42,7 @@ export function Directory() {
 export function StudioDesk() {
   const [active,choose]=useState(0),[qty,quantity]=useState(ranges[0]);
   const [secondPage,turn]=useState(false);
+  const phone=usePhone();
   const sheet=useRef(null);
   const [image,category,title]=products[active];
   function inspect(i) {
@@ -48,7 +52,8 @@ export function StudioDesk() {
   return h("section",{id:"collections",className:"lookbook"},
     h("header",{className:"book-title"},h("p",null,"Bengaluru · Since 1995"),
       h("h1",null,"Bags by ",h("em",null,"Safina.")),
-      h("p",null,"Custom backpack manufacturer in Bengaluru for corporate, travel and school bags.")),
+      h("p",null,phone?"Custom backpacks for teams, schools and brands. Made in Bengaluru.":"Custom backpack manufacturer in Bengaluru for corporate, travel and school bags.")),
+    phone ? h(PhoneGallery,{products,inspect}) : h(React.Fragment,null,
     h("div",{className:"book-plates"},products.slice(secondPage?3:0,secondPage?6:3).map(([n,label,name],offset)=>
       h("button",{key:n,type:"button",className:"book-plate","aria-label":"Explore "+name,onClick:()=>inspect((secondPage?3:0)+offset)},
         h("span",{className:"plate-photo"},h("img",{src:"/images/image-"+n+".webp",alt:name,fetchPriority:n===3?"high":"auto"})),
@@ -56,7 +61,7 @@ export function StudioDesk() {
     h("div",{className:"book-controls"},h("a",{href:"/images/safina-bags-catalogue.pdf"},"View 22 models (PDF)"),
       h("div",{role:"group","aria-label":"Collection pages"},h("span",{"aria-live":"polite"},secondPage?"4–6 of 6":"1–3 of 6"),
         h("button",{type:"button","aria-label":"First three collections",disabled:!secondPage,onClick:()=>turn(false)},"‹"),
-        h("button",{type:"button","aria-label":"Next three collections",disabled:secondPage,onClick:()=>turn(true)},"›"))),
+        h("button",{type:"button","aria-label":"Next three collections",disabled:secondPage,onClick:()=>turn(true)},"›")))),
     h("dialog",{className:"book-sheet",ref:sheet,"aria-labelledby":"sheet-product"},
       h("button",{className:"sheet-close",type:"button",onClick:()=>sheet.current.close()},"Close"),
       h("img",{src:"/images/image-"+image+".webp",alt:title}),
@@ -79,6 +84,9 @@ export function FactoryIndex({process,films,finishes,details}) {
     h("div",{className:"factory-content",key:group},({"manufacturing":process,"factory-tour":films,"custom-branding":finishes,"why-choose":details})[group]));
 }
 export function EnquiryMast(){
+  if(usePhone())return h("header",{className:"enquiry-mast"},
+    h("p",null,"Bulk enquiries"),h("h1",null,"Get a ",h("em",null,"quote.")),
+    h("address",null,h("a",{href:"tel:+919353336030"},h(Mark,{name:"phone"}),"Call us"),h("a",{href:"mailto:safinabagsco@gmail.com"},h(Mark,{name:"Enquire"}),"Email us")));
   return h("header",{className:"enquiry-mast"},h("div",null,h("p",null,"Production enquiries"),h("h1",null,"Write to Safina.")),
     h("address",null,h("a",{href:"mailto:safinabagsco@gmail.com"},"safinabagsco@gmail.com"),h("a",{href:"tel:+919353336030"},"+91 93533 36030")));
 }

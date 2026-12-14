@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-import { Link } from 'react-router-dom';
+
 import { getReviews } from '../data/reviewsData';
 import { m as motion, useReducedMotion } from 'framer-motion';
 import { staggerContainer, staggerChild, cardHover, viewportOnce, useA11yVariants } from '../utils/motion';
@@ -17,7 +17,7 @@ export default function ReviewsPreview() {
   const item = useA11yVariants(staggerChild);
 
   return (
-    <section className="py-16 md:py-24 bg-[#faf8f4] dark:bg-[#0a0f0c] transition-colors overflow-hidden">
+    <section className="reviews-preview py-16 md:py-24 bg-[#faf8f4] dark:bg-[#0a0f0c] transition-colors overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         <motion.div 
           className="text-center mb-12"
@@ -76,9 +76,9 @@ export default function ReviewsPreview() {
           viewport={viewportOnce}
           variants={staggerChild}
         >
-          <Link to="/contact" className="inline-block px-8 py-3 bg-[#1a2a22] hover:bg-[#2c3e2d] text-[#ffffff] dark:bg-[#eaf0e7] dark:hover:bg-[#c5d5bf] dark:text-[#1a2a22] transition-colors rounded-md font-label uppercase tracking-widest text-sm">
+          <a href="/contact#customer-reviews" className="inline-block px-8 py-3 bg-[#1a2a22] hover:bg-[#2c3e2d] text-[#ffffff] dark:bg-[#eaf0e7] dark:hover:bg-[#c5d5bf] dark:text-[#1a2a22] transition-colors rounded-md font-label uppercase tracking-widest text-sm">
             Read All Reviews
-          </Link>
+          </a>
         </motion.div>
       </div>
     </section>

@@ -101,7 +101,8 @@ export default function FullReviewSystem() {
                   <motion.button
                     key={star}
                     type="button"
-                    onClick={() => setFormData({...formData, rating: star})}
+                    aria-label={star+" stars"} aria-pressed={star===formData.rating}
+                      onClick={() => setFormData({...formData, rating: star})}
                     className="focus:outline-none"
                     whileTap={prefersReducedMotion ? {} : starPop}
                   >
@@ -156,7 +157,7 @@ export default function FullReviewSystem() {
           viewport={viewportOnce}
           variants={prefersReducedMotion ? { visible: { transition: { staggerChildren: 0 } } } : staggerContainer(0.08)}
         >
-          <motion.h2 variants={prefersReducedMotion ? { hidden: { opacity: 0 }, visible: { opacity: 1 } } : staggerChild} className="text-3xl font-serif text-[#1a2a22] dark:text-[#f0f5ee] mb-6">Recent Reviews</motion.h2>
+          <motion.h2 id="customer-reviews" variants={prefersReducedMotion ? { hidden: { opacity: 0 }, visible: { opacity: 1 } } : staggerChild} className="text-3xl font-serif text-[#1a2a22] dark:text-[#f0f5ee] mb-6">Recent Reviews</motion.h2>
           <AnimatePresence>
             <div className="space-y-4">
               {reviews.map((review) => (

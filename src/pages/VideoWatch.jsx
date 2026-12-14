@@ -196,7 +196,7 @@ export default function VideoWatch() {
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
 
-      <div className="min-h-screen bg-surface dark:bg-[#0a0f0c] pt-20 pb-16">
+      <div className="film-watch min-h-screen bg-surface dark:bg-[#0a0f0c] pt-20 pb-16">
         <div className="max-w-4xl mx-auto px-4 md:px-8">
 
           {/* Breadcrumb */}

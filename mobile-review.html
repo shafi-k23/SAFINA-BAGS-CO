@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Safina Bags · Mobile preview</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100svh;display:grid;place-items:center;background:#e7e1df;color:#402a34;font:14px system-ui}main{display:flex;align-items:center;gap:6vw}aside{max-width:240px}h1{font:40px/1 Georgia;letter-spacing:-.05em;margin:12px 0 16px}p{line-height:1.6}small{letter-spacing:.18em;font-weight:600}select{width:100%;padding:12px;border:1px solid #957c86;border-radius:10px;background:#fcfaf7;font:inherit;color:inherit}section{position:relative}iframe{background:#fcfaf7;border:0;display:block;transform-origin:0 0;border-radius:26px;box-shadow:0 0 0 8px #2c2025,0 22px 62px #30162640}
+@media(max-width:740px){aside{display:none}}
+</style></head>
+<body><main><aside><small>SAFINA BAGS CO.</small><h1>Mobile preview</h1><p>Use the arrows to browse bags, then choose a quantity to start an enquiry. Explore the other pages in the bottom bar.</p><select aria-label="Phone size"><option>390 × 844</option><option>360 × 800</option><option>375 × 667</option><option>430 × 932</option><option>320 × 568</option></select></aside><section><iframe src="/" title="Safina Bags mobile website"></iframe></section></main>
+<script>
+const picker=document.querySelector('select'),frame=document.querySelector('iframe');
+function resize(){
+ const [w,h]=picker.value.split(' × ').map(Number);
+ const scale=Math.min(1,(innerHeight-50)/h,(innerWidth-(innerWidth>740?340:40))/w);
+ frame.width=w;frame.height=h;frame.style.transform='scale('+scale+')';
+ frame.parentNode.style.width=w*scale+'px';frame.parentNode.style.height=h*scale+'px';
+}
+picker.onchange=resize;window.onresize=resize;resize();
+</script></body></html>

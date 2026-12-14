@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { PhoneNav, usePhone } from './components/Phone';
 import { Directory } from './components/directory';
 import PageTransition from './components/PageTransition';
 
@@ -15,6 +16,8 @@ const Footer = lazy(() => import('./components/Footer'));
 const FloatingWhatsApp = lazy(() => import('./components/FloatingWhatsApp'));
 
 function AppContent() {
+  const phone=usePhone();
+  const [chatOpen,setChatOpen]=React.useState(false);
   const [showBelowFold, setShowBelowFold] = React.useState(false);
   const location = useLocation();
 
@@ -58,10 +61,11 @@ function AppContent() {
         </Suspense>
       </main>
 
-      {showBelowFold && (
+      {phone && !chatOpen && <PhoneNav onChat={()=>setChatOpen(true)} />}
+      {(showBelowFold || chatOpen) && (
       <Suspense fallback={null}>
         <Footer />
-        <FloatingWhatsApp />
+        <FloatingWhatsApp isOpen={chatOpen} setIsOpen={setChatOpen} />
       </Suspense>
       )}
     </div>

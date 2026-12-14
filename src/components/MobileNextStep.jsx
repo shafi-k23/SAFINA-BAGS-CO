@@ -16,7 +16,7 @@ export default function MobileNextStep({
   icon = 'arrow_forward'
 }) {
   return (
-    <div className="block md:hidden mt-6 mb-2 px-4">
+    <div className="next-step block md:hidden mt-6 mb-2 px-4">
       {/* Primary CTA */}
       <Link
         to={primaryTo}

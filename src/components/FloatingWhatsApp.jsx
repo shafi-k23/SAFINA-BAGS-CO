@@ -135,15 +135,15 @@ function loadSavedMessages() {
   return [];
 }
 
-export default function FloatingWhatsApp() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function FloatingWhatsApp({isOpen,setIsOpen}) {
+
   const [messages, setMessages] = useState(loadSavedMessages);
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [showQuickReplies, setShowQuickReplies] = useState(() => loadSavedMessages().length === 0);
   const [isMobile, setIsMobile] = useState(() => {
     if (typeof window === 'undefined') return false;
-    return window.matchMedia('(max-width: 640px)').matches;
+    return window.matchMedia('(max-width: 767px)').matches;
   });
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
@@ -174,7 +174,7 @@ export default function FloatingWhatsApp() {
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
 
-    const mq = window.matchMedia('(max-width: 640px)');
+    const mq = window.matchMedia('(max-width: 767px)');
     const handleChange = (event) => setIsMobile(event.matches);
 
     if (mq.addEventListener) {
@@ -214,10 +214,12 @@ export default function FloatingWhatsApp() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
 
+  const greeted = useRef(false);
   // ── Welcome message on open ──
   useEffect(() => {
-    if (isOpen && messages.length === 0) {
-      const greeting = checkBusinessHours()
+    if (isOpen && messages.length === 0 && !greeted.current) {
+      greeted.current = true;
+      const greeting = isMobile ? "Welcome to Safina. What would you like to know about our bags or bulk orders?" : checkBusinessHours()
         ? "Hey! 👋 Welcome to Safina Bags Co.! I'm here to help with anything about our bags, orders, or custom branding. What can I help you with?"
         : "Hey! 👋 Welcome to Safina Bags Co.! Our team is offline right now but I'm here 24/7. For urgent help, drop a WhatsApp message and they'll reply first thing in the morning 🌅";
       addMessage('ai', greeting);
@@ -226,11 +228,11 @@ export default function FloatingWhatsApp() {
 
   // ── Focus input ──
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && !isMobile) {
       const t = setTimeout(() => inputRef.current?.focus(), 350);
       return () => clearTimeout(t);
     }
-  }, [isOpen]);
+  }, [isOpen, isMobile]);
 
   // ── Send a message ──
   const handleSend = useCallback(async (text) => {
@@ -282,7 +284,7 @@ export default function FloatingWhatsApp() {
     resetConversation();
     try { sessionStorage.removeItem('safina_chat_messages'); } catch {}
     // Re-show welcome greeting
-    const greeting = checkBusinessHours()
+    const greeting = isMobile ? "Welcome to Safina. What would you like to know about our bags or bulk orders?" : checkBusinessHours()
       ? "Hey! 👋 Welcome to Safina Bags Co.! I'm here to help with anything about our bags, orders, or custom branding. What can I help you with?"
       : "Hey! 👋 Welcome to Safina Bags Co.! Our team is offline right now but I'm here 24/7. For urgent help, drop a WhatsApp message and they'll reply first thing in the morning 🌅";
     setTimeout(() => addMessage('ai', greeting), 100);
@@ -330,7 +332,7 @@ export default function FloatingWhatsApp() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
                 transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                className="pointer-events-auto w-[calc(100vw-32px)] sm:mb-4 sm:w-[360px] bg-white dark:bg-gray-800 rounded-[28px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body flex flex-col"
+                className="safina-chat pointer-events-auto w-[calc(100vw-32px)] sm:mb-4 sm:w-[360px] bg-white dark:bg-gray-800 rounded-[28px] shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700 font-body flex flex-col"
                 style={{
                   height: isMobile ? '100%' : '500px',
                   maxHeight: isMobile ? '800px' : 'calc(100vh - 200px)',
@@ -380,7 +382,7 @@ export default function FloatingWhatsApp() {
 
                 {/* ── Chat Body ── */}
                 <div
-                  className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-3 bg-[#e5ddd5] dark:bg-[#0a0f0c]"
+                  className="chat-body flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-3 bg-[#e5ddd5] dark:bg-[#0a0f0c]"
                   style={{
                     backgroundImage: 'url("https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png")',
                     backgroundSize: 'contain'
@@ -451,7 +453,7 @@ export default function FloatingWhatsApp() {
           </AnimatePresence>
 
           {/* ── Toggle Button ── */}
-          {(!isOpen || !isMobile) && (
+          {!isMobile && (
             <motion.button
               initial={{ opacity: 0, scale: 0.8, y: 40 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
