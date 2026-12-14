@@ -74,5 +74,7 @@
       ]
     }
   ],
-  "cleanUrls": true
+  "cleanUrls": true,
+  "outputDirectory": "dist",
+  "buildCommand": "npm run build"
 }
