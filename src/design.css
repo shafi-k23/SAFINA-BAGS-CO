@@ -471,7 +471,7 @@ button[aria-label="Toggle Chat"] { background:var(--studio-ink); color:var(--stu
 #root>div>footer li { font-size:.85rem; line-height:1.45; }
 #root>div>footer ul { text-transform:none; }
 button[aria-label="Toggle Chat"] { border-radius:5px; }
-div:has(> form input[placeholder="Type a message..."]) { border-radius:8px; }
+.safina-chat { border-radius:8px; }
 form:has(input[placeholder="Type a message..."]) { background:var(--panel); }
 button[aria-label="Send Message"] { background:var(--studio-ink); color:var(--studio-sheet); }
 .atelier-product { height:71%; margin-bottom:12%; }

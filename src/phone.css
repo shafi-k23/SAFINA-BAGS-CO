@@ -92,7 +92,7 @@
   .factory-content :is(#why-choose,#industries,#catalogue-download) {padding:22px 0}
   .factory-content :is(#why-choose,#industries) .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .factory-content :is(#why-choose,#industries) .grid>div {padding:15px 2px}
-  .enquiry-layout #contact {padding:18px 0 32px}
+  .enquiry-layout #contact {width:min(var(--book-width),520px);margin-inline:auto;padding:18px 0 32px}
   .enquiry-mast h1 {font-size:clamp(37px,11vw,52px);letter-spacing:-.055em}
   .enquiry-mast address {display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .enquiry-mast address a {display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1px solid var(--studio-rule);font:550 14px system-ui;text-decoration:none;min-height:44px}
@@ -156,7 +156,7 @@
   #catalogue-download .isolate a[download] {background:var(--accent);color:var(--studio-sheet)}
   .contact-page>section>.grid {padding:0;gap:20px}
   .contact-page .custom-scrollbar {padding:0}
-  .safina-chat {width:min(100%,490px);margin:0;background:var(--studio-sheet);color:var(--studio-ink)}
+  .safina-chat {width:min(100%,490px);margin:0;border-radius:26px;overflow:hidden;background:var(--studio-sheet);color:var(--studio-ink)}
   .safina-chat>div:first-child {background:#64354a;padding:12px}
   .safina-chat button[title] {min-width:38px;min-height:40px;font-size:13px}
   .safina-chat .chat-body {background:var(--panel)!important}
