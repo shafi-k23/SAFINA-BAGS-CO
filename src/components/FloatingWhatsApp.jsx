@@ -136,7 +136,6 @@ function loadSavedMessages() {
 }
 
 export default function FloatingWhatsApp() {
-  const [isVisible, setIsVisible] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState(loadSavedMessages);
   const [inputValue, setInputValue] = useState('');
@@ -170,20 +169,6 @@ export default function FloatingWhatsApp() {
       return updated;
     });
   }, []);
-
-  // ── Scroll visibility (only affects the FAB button, NOT the open chat) ──
-  useEffect(() => {
-    const onScroll = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        // If chat is open, keep everything visible regardless of scroll
-        if (!isOpen) setIsVisible(false);
-      }
-    };
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [isOpen]);
 
   // Track mobile breakpoint for mobile-only behavior
   useEffect(() => {
@@ -334,7 +319,7 @@ export default function FloatingWhatsApp() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {isVisible && (
+        {(
           <div className={wrapperClassName}>
 
           {/* ── Chat Window ── */}

@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import Navbar from './components/Navbar';
+import { Directory } from './components/directory';
 import PageTransition from './components/PageTransition';
 
 // Page level lazy loading
@@ -43,7 +43,7 @@ function AppContent() {
 
   return (
     <div className="bg-surface dark:bg-[#0a0f0c] text-on-surface dark:text-[#f0f5ee] font-body selection:bg-primary-container selection:text-on-primary-container transition-colors duration-300 min-h-screen flex flex-col">
-      <Navbar />
+      <Directory />
       
       <main className="overflow-x-hidden flex-grow">
         <Suspense fallback={<div className="h-screen flex items-center justify-center">Loading...</div>}>

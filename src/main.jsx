@@ -2,6 +2,8 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { LazyMotion, domAnimation } from 'framer-motion';
 import './index.css';
+import './design.js';
+import './design.css';
 import App from './App';
 
 const container = document.getElementById('root');

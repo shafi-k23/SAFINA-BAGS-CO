@@ -3,7 +3,7 @@ import { m as motion } from 'framer-motion';
 import { mobileSafeTween, viewportOnce } from '../utils/motion';
 
 export default function CatalogueHighlight() {
-  const cataloguePath = '/Catlouge.pdf';
+  const cataloguePath = '/images/safina-bags-catalogue.pdf';
   const [activeButton, setActiveButton] = useState(null);
 
   useEffect(() => {

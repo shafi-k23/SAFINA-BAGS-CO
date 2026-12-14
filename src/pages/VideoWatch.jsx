@@ -175,7 +175,7 @@ export default function VideoWatch() {
   return (
     <>
       <Helmet>
-        <title>{video.title} | Safina Bags</title>
+        <title>{video.title}</title>
         <meta name="description" content={video.description} />
         <link rel="canonical" href={video.watchUrl} />
         {/* Tell Google this page allows full video preview — critical for video indexing */}

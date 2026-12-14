@@ -9,7 +9,7 @@ export default function Contact() {
   return (
     <div className="contact-page pt-20">
       <SEO 
-        title="Contact & Quotes | Safina Bags Co."
+        title="Request a Bulk Backpack Quote | Safina Bags Co., Bengaluru"
         description="Request a custom bulk order quote from Safina Bags. Read client reviews, check FAQs, and get in touch with our Bengaluru manufacturing team."
         url="https://www.safinabags.com/contact"
       />

@@ -2,18 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Font display swap for instant text rendering ── */
-@font-face {
-  font-family: 'Playfair Display';
-  font-display: swap;
-  src: local('Playfair Display');
-}
-@font-face {
-  font-family: 'Manrope';
-  font-display: swap;
-  src: local('Manrope');
-}
-
 body { margin: 0; padding: 0; overflow-x: hidden; }
 .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
 

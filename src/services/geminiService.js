@@ -1,7 +1,7 @@
 // ── Gemini AI Service Layer ──
 // Handles all communication with our secure /api/chat Vercel function.
 
-import { SYSTEM_PROMPT } from '../data/chatbotKnowledge';
+
 
 const WHATSAPP_LINK = 'https://wa.me/919113085962';
 const PRIMARY_PHONE = '+91 91130 85962';
@@ -31,7 +31,7 @@ function getLocalResponse(userMessage) {
     },
     {
       test: /\b(moq|min(imum)? order|minimum quantity|less than 100)\b/,
-      response: `Our minimum order quantity is 100 bags. For smaller quantities, WhatsApp us and we can explore what's possible: ${WHATSAPP_LINK} 😊`
+      response: `The minimum is 100 bags per colour for SB-01 to SB-19 and 200 per colour for SB-20 to SB-22. For smaller quantities, WhatsApp us and we can explore what's possible: ${WHATSAPP_LINK} 😊`
     },
     {
       test: /\b(where|location|address|factory|visit)\b/,
@@ -55,7 +55,7 @@ function getLocalResponse(userMessage) {
     },
     {
       test: /\b(what bags|bags do you make|products|catalogue|catalog)\b/,
-      response: `We make school bags, backpacks, travel bags, duffel bags, laptop bags, handbags, corporate gifting bags, and more. For specific requirements, WhatsApp us: ${WHATSAPP_LINK} 😊`
+      response: `Browse all 22 models in our catalogue https://www.safinabags.com/images/safina-bags-catalogue.pdf For specific requirements, WhatsApp us: ${WHATSAPP_LINK} 😊`
     },
     {
       test: /\b(suitcase|trolley)\b/,
@@ -107,17 +107,7 @@ export async function sendMessage(userMessage) {
   });
   trimHistory();
 
-  const requestBody = {
-    system_instruction: {
-      parts: [{ text: SYSTEM_PROMPT }]
-    },
-    contents: conversationHistory,
-    generationConfig: {
-      temperature: 0.55,
-      maxOutputTokens: 220,
-      topP: 0.85,
-    }
-  };
+  const requestBody = { contents: conversationHistory };
 
   try {
     const response = await fetch('/api/chat', {

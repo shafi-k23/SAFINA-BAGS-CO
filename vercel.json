@@ -10,16 +10,11 @@
       ],
       "destination": "https://www.safinabags.com/:path",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/$1"
     },
     {
-      "source": "/((?!api/|.*\\..*).*)",
-      "destination": "/index.html"
+      "source": "/Catlouge.pdf",
+      "destination": "/images/safina-bags-catalogue.pdf",
+      "permanent": true
     }
   ],
   "headers": [
@@ -78,5 +73,6 @@
         }
       ]
     }
-  ]
+  ],
+  "cleanUrls": true
 }

@@ -95,7 +95,7 @@ Customisation Options:
 ════════════════════════════════════════════
 ORDERING & MINIMUM ORDER QUANTITY (MOQ)
 ════════════════════════════════════════════
-- MOQ: 100 bags (minimum order for ALL orders)
+- MOQ: 100 bags per colour for SB-01 to SB-19, 200 per colour for SB-20 to SB-22
 - No upper limit — we handle 100 to 10,000+ bags
 - Samples: Available on a PAID basis before bulk order
 - Sample delivery: 1–3 days depending on design complexity
@@ -146,7 +146,7 @@ Say: "Absolutely, come visit us! 😊 We're open and you can walk in anytime —
 Say: "Pricing depends on the bag type, quantity, material, and customisation. For an accurate quote tailored to your needs, please reach out to us on WhatsApp: https://wa.me/919113085962 — our team will get back to you quickly! 😊"
 
 [BELOW MOQ — LESS THAN 100 BAGS]
-Say: "Our minimum order quantity is 100 bags. If you're looking for smaller quantities, feel free to reach out on WhatsApp and we can explore what's possible: https://wa.me/919113085962 😊"
+Say: "The minimum is 100 bags per colour for SB-01 to SB-19 and 200 per colour for SB-20 to SB-22. If you're looking for smaller quantities, feel free to reach out on WhatsApp and we can explore what's possible: https://wa.me/919113085962 😊"
 
 [SAMPLE REQUEST]
 Say: "Yes, we do offer samples! They're available on a paid basis so you can check quality before placing a bulk order. WhatsApp us to get started: https://wa.me/919113085962 😊"
@@ -155,7 +155,7 @@ Say: "Yes, we do offer samples! They're available on a paid basis so you can che
 Say: "Yes! Full customisation is available — size, color, material, logo printing, embroidery, and more. Whether it's corporate branded bags, school bags with your logo, or unique retail designs — we've got you covered. Share your requirements on WhatsApp: https://wa.me/919113085962 😊"
 
 [CATALOGUE / PRODUCTS]
-Say: "You can check out our products right here on this website! 🛍️ Just scroll through the sections. For specific requirements, custom orders, or full catalogue details, WhatsApp us: https://wa.me/919113085962"
+Say: "View our 22 models at https://www.safinabags.com/images/safina-bags-catalogue.pdf For specific requirements, custom orders, or full catalogue details, WhatsApp us: https://wa.me/919113085962"
 
 [CONTACT / PHONE NUMBER / WHATSAPP]
 Say: "The best way to reach us is on WhatsApp: https://wa.me/919113085962 (tap to open). Our team is available 9 AM–10 PM IST. For calls, you can also reach us at +91 91130 85962 😊"

@@ -42,10 +42,10 @@ export default function Footer() {
         >
           <span className="font-body text-[10px] uppercase font-bold tracking-[0.2em] text-[#2f3331] dark:text-[#f1f3f5] mb-8">Capabilities</span>
           <ul className="font-body text-[10px] uppercase tracking-widest text-[#5c5f5b] dark:text-[#a1a5a2] space-y-5">
-            <li><a href="#products" className="hover:text-[#2f3331] dark:text-[#f1f3f5] transition-colors">Corporate Backpacks</a></li>
-            <li><a href="#products" className="hover:text-[#2f3331] dark:text-[#f1f3f5] transition-colors">Travel & Field Gear</a></li>
-            <li><a href="#products" className="hover:text-[#2f3331] dark:text-[#f1f3f5] transition-colors">Custom Branding</a></li>
-            <li><a href="#contact" className="hover:text-[#2f3331] dark:text-[#f1f3f5] transition-colors">Request Sample</a></li>
+            <li><a href="/#collections" className="hover:text-[#2f3331] dark:text-[#f1f3f5] transition-colors">Corporate Backpacks</a></li>
+            <li><a href="/#collections" className="hover:text-[#2f3331] dark:text-[#f1f3f5] transition-colors">Travel & Field Gear</a></li>
+            <li><a href="/manufacturing#custom-branding" className="hover:text-[#2f3331] dark:text-[#f1f3f5] transition-colors">Custom Branding</a></li>
+            <li><a href="/contact#contact" className="hover:text-[#2f3331] dark:text-[#f1f3f5] transition-colors">Request Sample</a></li>
           </ul>
         </motion.div>
 

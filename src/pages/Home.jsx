@@ -1,25 +1,23 @@
 import React from 'react';
 import SEO from '../components/SEO';
-import Hero from '../components/Hero';
-import Carousel from '../Carousel';
-import RecentOrdersGallery from '../components/RecentOrdersGallery';
+import { StudioDesk } from '../components/directory';
+import { FactoryFeature } from '../components/showroom';
+import { DispatchGallery } from '../components/dispatch-gallery';
 import ReviewsPreview from '../components/ReviewsPreview';
 
 import MobileNextStep from '../components/MobileNextStep';
 
 export default function Home() {
   return (
-    <div className="home-page pt-1 md:pt-4">
+    <div className="home-page studio-home">
       <SEO 
-        title="Safina Bags | Premium B2B Backpack Manufacturers in Bengaluru"
+        title="Custom Backpack Manufacturer in Bengaluru | Safina Bags Co."
         description="Leading B2B backpack manufacturers based in Bengaluru. Custom-branded corporate laptop bags, travel backpacks, and premium bulk orders."
         url="https://www.safinabags.com/"
       />
-      <Hero />
-      <div className="my-2 md:my-4">
-        <Carousel />
-      </div>
-      <RecentOrdersGallery />
+      <StudioDesk />
+      <FactoryFeature />
+      <DispatchGallery />
       <ReviewsPreview />
       <MobileNextStep 
         primaryText="Explore Our Products" 

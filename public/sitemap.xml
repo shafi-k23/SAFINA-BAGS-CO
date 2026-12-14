@@ -4,19 +4,16 @@
   <!-- Main Pages -->
   <url>
     <loc>https://www.safinabags.com/</loc>
-    <lastmod>2026-07-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.safinabags.com/manufacturing</loc>
-    <lastmod>2026-07-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.safinabags.com/contact</loc>
-    <lastmod>2026-07-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -24,7 +21,6 @@
   <!-- Dedicated Video Watch Pages -->
   <url>
     <loc>https://www.safinabags.com/videos/cutting-machine</loc>
-    <lastmod>2026-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <video:video>
@@ -39,7 +35,6 @@
   </url>
   <url>
     <loc>https://www.safinabags.com/videos/bag-stitching</loc>
-    <lastmod>2026-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <video:video>
@@ -54,7 +49,6 @@
   </url>
   <url>
     <loc>https://www.safinabags.com/videos/advanced-stitching</loc>
-    <lastmod>2026-07-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <video:video>

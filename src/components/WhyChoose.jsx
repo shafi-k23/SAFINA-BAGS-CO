@@ -34,7 +34,7 @@ export default function WhyChoose() {
     {
       icon: "inventory_2",
       title: "MOQ-Friendly",
-      desc: "Flexible minimum orders starting from 50 pieces for most lines."
+      desc: "100 bags per colour for SB-01 to SB-19 and 200 for SB-20 to SB-22."
     },
     {
       icon: "bolt",
