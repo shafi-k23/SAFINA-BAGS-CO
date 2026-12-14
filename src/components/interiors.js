@@ -1,7 +1,7 @@
 import React from "react";
 const {createElement:h} = React;
 
-const orderStages = [
+export const orderStages = [
   {name:"Brief", text:"Choose a style, quantity and logo placement.", media:["image-3-480.webp","image-6-480.webp","image-5-480.webp"], alt:"Corporate, everyday and gifting backpack styles"},
   {name:"Sample", text:"Approve the colours, branding and fit on a physical sample.", media:["image-3-480.webp"], alt:"Front view of a laptop backpack"},
   {name:"Production", text:"Our Bengaluru team cuts and stitches the approved design in batches.", media:["factory-layout-vertical.webp"], alt:"The team working at sewing stations in the factory"},

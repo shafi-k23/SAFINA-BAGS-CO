@@ -8,8 +8,11 @@ import WhyChoose from '../components/WhyChoose';
 import ExtraSections from '../components/ExtraSections';
 
 import MobileNextStep from '../components/MobileNextStep';
+import { usePhone } from '../components/Phone';
+import PhoneWorkshop from '../components/PhoneWorkshop';
 
 export default function CollectionAndCraft() {
+  const Workshop = usePhone() ? PhoneWorkshop : FactoryIndex;
   return (
     <div className="collection-page pt-24 md:pt-28">
       <SEO 
@@ -17,7 +20,7 @@ export default function CollectionAndCraft() {
         description="Explore our premium product collection and discover our 30+ years of expertise in high-quality B2B manufacturing."
         url="https://www.safinabags.com/manufacturing"
       />
-      <FactoryIndex
+      <Workshop
         process={<OrderTimeline />}
         films={<FactoryGallery />}
         finishes={<BrandingGuide />}

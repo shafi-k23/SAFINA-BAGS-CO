@@ -12,6 +12,9 @@
 <body><main><aside><small>SAFINA BAGS CO.</small><h1>Mobile preview</h1><p>Use the arrows to browse bags, then choose a quantity to start an enquiry. Explore the other pages in the bottom bar.</p><select aria-label="Phone size"><option>390 × 844</option><option>360 × 800</option><option>375 × 667</option><option>430 × 932</option><option>320 × 568</option></select></aside><section><iframe src="/" title="Safina Bags mobile website"></iframe></section></main>
 <script>
 const picker=document.querySelector('select'),frame=document.querySelector('iframe');
+function showPage(){frame.src=location.hash==='#workshop'?'/manufacturing':'/'}
+window.addEventListener('hashchange',showPage);
+if(location.hash==='#workshop') showPage();
 // Match a phone's overlay scrollbar without reserving a desktop scrollbar column.
 frame.addEventListener('load',()=>{
  const doc=frame.contentDocument;
